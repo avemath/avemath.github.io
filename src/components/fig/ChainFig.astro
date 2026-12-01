@@ -41,14 +41,15 @@ const first = stages.findIndex((s) => s.key === 'pll');
       </figure>
     </div>
   </div>
-  <p class="fig__try"><span class="on-mouse">Hover</span><span class="on-touch">Tap</span> a stage, then step through to the brake warning.</p>
+  {/* TODO(ave): check wording. */}
+  <p class="fig__try">Hover or tap a stage, then step through to the brake warning.</p>
   <div class="cf__runs">
     <p class="cf__foot">
       {/* TODO(ave): check wording (Dec 1: the five-run table moved to the case study only). */}
       The view above is simulated in the browser: one packet with 5 kHz of carrier frequency offset (CFO) and an 18 decibel (dB)
       signal-to-noise ratio (SNR). No raw capture was kept from the radios. The other short names are the phase-locked loop (PLL), the
       minimum mean square error (MMSE) equalizer and the Basic Safety Message (BSM). Run 4's figures for every stage are under How it
-      works. All five over-the-air runs decoded with zero bit errors.
+      works.
     </p>
   </div>
   <script type="application/json" data-cf-stages set:html={JSON.stringify(stages)} />

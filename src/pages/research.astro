@@ -100,7 +100,7 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
             <div class="fig__bar">
               <p class="fig__label">Platform network</p>
               {/* TODO(ave): check wording. */}
-              <p class="fig__label"><span class="on-mouse">hover</span><span class="on-touch">tap</span> a node</p>
+              <p class="fig__label">hover or tap a node</p>
             </div>
             <div class="net" data-net data-draw data-fig>
               <svg viewBox="0 0 100 90" preserveAspectRatio="none" class="net__links" aria-hidden="true">
@@ -117,12 +117,13 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
             </div>
             {/* Under the drawing, not on it, so no node can cover it at any width. */}
             {/* TODO(ave): check wording. */}
-            <p class="net__read" id="net-read" data-net-read aria-live="polite"><span class="on-mouse">Hover</span><span class="on-touch">Tap</span> or focus a node.</p>
+            <p class="net__read" id="net-read" data-net-read aria-live="polite">Hover, tap or focus a node.</p>
             <figcaption class="plate__cap">
               {/* TODO(ave): check wording (the node list). */}
               <b>Fig. R1.</b> A drawing of the kind of network the project is about, not project data: a ship, a buoy, an autonomous
               underwater vehicle (AUV) and a sensor. Solid lines are radio, green lines acoustic. The dots are messages: quick along the radio links, slow along the acoustic ones.
-              <span class="fig__try"><span class="on-mouse">Hover</span><span class="on-touch">Tap</span> a node to see how it links to the others.</span>
+              {/* TODO(ave): check wording. */}
+              <span class="fig__try">Hover or tap a node to see how it links to the others.</span>
             </figcaption>
           </figure>
         </div>
@@ -223,7 +224,7 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
                     <rect class="arr-sketch__rx" x="192" y="40" width="8" height="8" />
                   </svg>
                   {/* TODO(ave): check wording. */}
-                  <p class="arr-sketch__read mono" id="arr-read" aria-live="polite" data-arr-read><span class="on-mouse">Hover</span><span class="on-touch">Tap</span> an arrival, or focus the chart and use the arrow keys.</p>
+                  <p class="arr-sketch__read mono" id="arr-read" aria-live="polite" data-arr-read>Hover or tap an arrival, or focus the chart and use the arrow keys.</p>
                 </div>
               </div>
               <script type="application/json" data-arr-data set:html={JSON.stringify(ch.arrivals)} />

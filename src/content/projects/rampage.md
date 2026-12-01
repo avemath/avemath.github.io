@@ -9,10 +9,11 @@ period: { start: "2024-08", end: "2025-05" }
 status: complete
 summary: Senior design capstone (2024 to 2025). I wrote the control software for a 30 lb pneumatic combat robot, splitting weapon safety and live video across two controllers so neither could stall the other.
 # TODO(ave): check wording (Nov 16: the social card line, cut from the summary).
+# TODO(ave): check wording of "Fail safe three ways" and "Test what scares you" (Dec 1: the firmware sentence, then the Nov 19 kill-switch relay sentence; the 35 ms kill switch claim is out).
 # TODO(ave): confirm how the solid-state relay was switched (Nov 19). The deck (page 50) says the kill
 #   switch cuts power within 35 ms, but the competition firmware only drives GP14, GP15 and the LED, so no
 #   code drives a relay. If it was wired outside the Pico, "Fail safe three ways" is right. If it was never
-#   connected, cut the relay sentence there, in RampageFigure.astro and in RampageSystem.astro.
+#   connected, cut the relay sentence there and in RampageFigure.astro.
 cardLine: I wrote the control software for a 30 lb pneumatic combat robot.
 outcome: First place overall in the Bengal Bot Brawl, LSU's combat robotics competition.
 role: Lead programmer and systems integration. I owned the Pico W weapon and safety firmware, the Pi 4B video pipeline, and the test scripts.
@@ -84,7 +85,7 @@ The team was Avery Matherne (computer engineering: control software and systems 
 
 **Fire in a fixed sequence.** Each strike runs six steps: the exhaust stays open for 50 ms with the plow home, the exhaust closes, a 50 ms dwell, both inlets open for 400 ms to drive the plow out to full extension, the inlets close, and the exhaust reopens so the plow vents and retracts. Firing is edge-triggered, so holding the switch fires once, not repeatedly. There's a 500 ms cooldown and a hard limit of 17 activations in firmware, of which about the first six push with at least 30 lbf before reservoir pressure drops. The team's air analysis predicted five cycles of at least 30 lbf; testing measured six.
 
-**Fail safe three ways.** The kill switch is RC channel 5 and the weapon trigger is channel 6. In the firmware, a kill, a lost signal (either channel quiet for more than a second) or an error forces the exhaust open and stops the weapon. The kill switch also cuts power to the FlySky receiver through a solid-state relay, which puts the motor controllers into failsafe. If the kill switch is already on at power-up, it blocks firing. The drive motors connect from the receiver straight to the electronic speed controller (ESC), with no software in the path. The status LED tells the pit crew which state the board is in from across the arena.
+**Fail safe three ways.** The kill switch is RC channel 5 and the weapon trigger is channel 6. In the firmware, a kill or a lost signal (either channel quiet for more than a second) opens the exhaust and closes the inlets, and an error opens the exhaust. The kill switch also cuts power to the FlySky receiver through a solid-state relay, which puts the motor controllers into failsafe. If the kill switch is already on at power-up, it blocks firing. The drive motors connect from the receiver straight to the electronic speed controller (ESC), with no software in the path. The status LED tells the pit crew which state the board is in from across the arena.
 
 <figure class="case__fig case__fig--print">
 
@@ -104,7 +105,7 @@ The team was Avery Matherne (computer engineering: control software and systems 
 
 **Electronics.** A 4-in-1 BLHeli_32 70 A ESC, 650 Kv brushless motors, a 5S LiPo, a 100 A maxi fuse, and a 5 V to 3.3 V level shifter between the Pico and the 5 V side.
 
-**Test what scares you.** I wrote a latency test that measures from the trigger pulse to the solenoid pin against a 50 ms target: it measured 28 to 36 ms, 31.5 ms on average. The kill switch cuts power within 35 ms. I also wrote a thermal logger to check that the Pi stayed under 85 °C, its safe operating limit.
+**Test what scares you.** I wrote a latency test that measures from the trigger pulse to the solenoid pin against a 50 ms target: it measured 28 to 36 ms, 31.5 ms on average. I also wrote a thermal logger to check that the Pi stayed under 85 °C, its safe operating limit.
 
 ## Outcome
 

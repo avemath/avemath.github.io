@@ -156,10 +156,19 @@ const id = `term-${term.replace(/[^\w]/g, '')}-${Math.random().toString(36).slic
     display: none;
   }
 
-  /* On paper (the résumé PDF) a term is plain text. */
+  /* On paper (the résumé PDF) a term is plain inline text. On screen its position and z-index lift it
+     into a layer of its own, which the printer paints after the rest of the line, so the PDF's text
+     had every term at the end of the page ("Probability for , "). In print it stays in the line. */
   @media print {
+    .term,
     .term__btn {
+      position: static;
+      z-index: auto;
       text-decoration: none;
+    }
+
+    .term__pop {
+      display: none !important;
     }
   }
 
