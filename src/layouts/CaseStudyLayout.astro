@@ -5,7 +5,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import ProjectArt from '@/components/ProjectArt.astro';
 import Icon from '@/components/Icon.astro';
-import { type Project, typeLabels, statusLabels, projectHref, workSection, workSections } from '@/lib/projects';
+import { type Project, typeLabels, statusLabels, dueLabel, projectHref, workSection, workSections } from '@/lib/projects';
 import { formatRange } from '@/lib/format';
 import site from '@/data/site.json';
 
@@ -41,7 +41,8 @@ for (const [i, g] of (d.gallery ?? []).entries()) {
 const ogImage = `/og/${project.id}.png`;
 // The nav marks Projects for engineering, Websites for sites and Research for research.
 const sec = workSection(project);
-const navSection = sec === 'engineering' ? 'projects' : sec;
+// Course projects sit under Projects in the nav, like engineering.
+const navSection = sec === 'engineering' || sec === 'coursework' ? 'projects' : sec;
 
 const jsonLd = [
   {
@@ -94,6 +95,8 @@ const jsonLd = [
             {(d.status === 'live' || d.status === 'ongoing') && <span class="status-dot" aria-hidden="true" />}
             {statusLabels[d.status]}
           </span>
+          {dueLabel(project) && <span class="chip chip--due">{dueLabel(project)}</span>}
+          {d.course && <span class="chip">{d.course}</span>}
           {
             limited && (
               <span class="chip chip--limited">
@@ -173,6 +176,7 @@ const jsonLd = [
               </a>
             )
           }
+          {d.codeNote && !d.links.repo && <p class="case__code-note">{d.codeNote}</p>}
           {
             d.links.writeup && (
               <a class="btn" href={d.links.writeup}>

@@ -8,5 +8,9 @@
     "group": "Have built with",
     "resume": "Familiar",
     "items": ["JavaScript", "TypeScript", "C++", "Astro", "React", "Next.js", "Tailwind CSS", "GitHub Actions", "Playwright", "Cloudflare", "Vercel", "Supabase", "Leaflet", "OpenCV", "BELLHOP", "Web Audio", "Accessibility (WCAG)", "SEO and structured data", "Headless CMS setup", "Signal processing (FFT, filtering, AGC)", "Channel coding (convolutional, Viterbi)", "Equalization (MMSE)", "HTML and CSS", "Performance and Core Web Vitals", "Google Apps Script", "Embedded control and safety logic", "System-level testing and latency debugging", "WS2812B LED matrices", "RC PWM and interrupts", "Solenoid and relay control"]
+  },
+  {
+    "_todo": "TODO(ave): check wording",
+    "note": "AI coding tools, used with code review and tests."
   }
 ]

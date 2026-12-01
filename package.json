@@ -13,13 +13,14 @@
     "test:seafloor": "node scripts/check-seafloor.mjs",
     "test:physics": "node scripts/check-physics.mjs",
     "test:terms": "node scripts/check-terms.mjs",
-    "verify": "npm run lint:copy && npm run test:comms && npm run test:physics && npm run test:seafloor && npm run check && npm run build && npm run test:terms",
+    "verify": "npm run lint:copy && npm run test:comms && npm run test:physics && npm run test:seafloor && npm run check && npm run build && npm run test:terms && npm run test:placeholders",
     "test:a11y": "node scripts/check-a11y.mjs && node scripts/check-labels.mjs",
     "assets": "node scripts/render-assets.mjs",
     "test:layout": "node scripts/wait-quiet.mjs && node scripts/check-layout.mjs && node scripts/wait-quiet.mjs && node scripts/check-interactions.mjs && node scripts/wait-quiet.mjs && node tests/no-cover.spec.ts && node scripts/wait-quiet.mjs && node tests/fit.spec.ts",
     "test:fit": "node tests/fit.spec.ts",
     "test:sweep": "node tests/sweep.spec.ts",
-    "test:cover": "node tests/no-cover.spec.ts"
+    "test:cover": "node tests/no-cover.spec.ts",
+    "test:placeholders": "node scripts/check-placeholders.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",

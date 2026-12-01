@@ -12,7 +12,7 @@ import Terms from '@/components/Terms.astro';
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { benchSpot, type BenchSpot } from '@/lib/bench';
-import { type Project, typeLabels, statusLabels, projectHref, offers } from '@/lib/projects';
+import { type Project, typeLabels, statusLine, projectHref, offers } from '@/lib/projects';
 import { projectWhen, displayUrl } from '@/lib/format';
 import BenchItem from './bench/BenchItem.astro';
 import Rampage from './bench/Rampage.astro';
@@ -28,6 +28,10 @@ import SwimClipboard from './bench/SwimClipboard.astro';
 import PoolSketch from './bench/PoolSketch.astro';
 import SitePrint from './bench/SitePrint.astro';
 import Laptop from './bench/Laptop.astro';
+import Planner from './bench/Planner.astro';
+import JanusSim from './bench/JanusSim.astro';
+import SmallWorld from './bench/SmallWorld.astro';
+import StoryModel from './bench/StoryModel.astro';
 
 interface Props {
   projects: Project[];
@@ -47,7 +51,14 @@ const DRAW: Record<string, any> = {
   'plv-abstract-builder': AbstractStack,
   'little-explorer-swim': SwimClipboard,
   'acoustic-pool-alarm': PoolSketch,
+  'aves-planner': Planner,
+  'ee7615-janus-channel-access': JanusSim,
+  'ee7798-small-world-acoustic': SmallWorld,
+  'ee4745-small-language-model': StoryModel,
 };
+// The bench drawing's size: a 1200 wide mat, 900 tall since the fourth row (Dec 1).
+const BW = 1200;
+const BH = 900;
 // The client sites: prints by the laptop, with a little tilt each.
 const PRINTS: Record<string, { name: string; tilt: number }> = {
   'grace-mae-alterations': { name: 'Grace Mae', tilt: -6 },
@@ -82,11 +93,11 @@ const order = [...placed].sort((a, b) => {
 
 <div class="bench-wrap">
   <div class="bench-shelf" data-bench-shelf>
-    <svg class="bench" viewBox="0 0 1200 720" role="group" aria-label={`My workbench: ${placed.length} projects, one object each. Choose one to see it below.`} data-bench-svg>
-      <rect class="mat" x="16" y="16" width="1168" height="688" rx="18" />
+    <svg class="bench" viewBox={`0 0 ${BW} ${BH}`} role="group" aria-label={`My workbench: ${placed.length} projects, one object each. Choose one to see it below.`} data-bench-svg>
+      <rect class="mat" x="16" y="16" width={BW - 32} height={BH - 32} rx="18" />
       <g class="mat__grid" aria-hidden="true" data-label-bg>
-        {Array.from({ length: 38 }, (_, k) => 46 + k * 30).map((x) => <line class:list={[(x - 46) % 150 === 0 ? 'g2' : 'g1']} x1={x} y1="16" x2={x} y2="704" />)}
-        {Array.from({ length: 22 }, (_, k) => 46 + k * 30).map((y) => <line class:list={[(y - 46) % 150 === 0 ? 'g2' : 'g1']} x1="16" y1={y} x2="1184" y2={y} />)}
+        {Array.from({ length: 38 }, (_, k) => 46 + k * 30).map((x) => <line class:list={[(x - 46) % 150 === 0 ? 'g2' : 'g1']} x1={x} y1="16" x2={x} y2={BH - 16} />)}
+        {Array.from({ length: Math.floor((BH - 62) / 30) + 1 }, (_, k) => 46 + k * 30).map((y) => <line class:list={[(y - 46) % 150 === 0 ? 'g2' : 'g1']} x1="16" y1={y} x2="1184" y2={y} />)}
         {Array.from({ length: 38 }, (_, k) => 46 + k * 30).map((x, k) => <line class="tick" x1={x} y1="16" x2={x} y2={k % 5 === 0 ? 32 : 25} />)}
       </g>
       {screens.length > 0 && <Laptop screens={screens} first={screens.find((x) => x.slug === 'grace-mae-alterations')?.slug ?? screens[0].slug} />}
@@ -134,7 +145,7 @@ const order = [...placed].sort((a, b) => {
               <p class="bd__meta">
                 <span>{kindOf(p)}</span>
                 <span>{when(p)}</span>
-                <span>{statusLabels[d.status]}</span>
+                <span>{statusLine(p)}</span>
               </p>
               {d.outcome && <p class="bd__out"><Terms text={d.outcome} scope={p.id} /></p>}
               <p class="bd__role"><Terms text={d.role} scope={p.id} /></p>

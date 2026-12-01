@@ -1,0 +1,21 @@
+---
+// EE 7615 as a sheet of graph paper: a sink and three nodes at their distances, each node's sound
+// drawn as slow arcs toward the sink, and a note in Kalam: listening first isn't enough, because
+// a packet already on its way can't be heard yet.
+import { moveTo, type BenchSpot } from '@/lib/bench';
+const { spot } = Astro.props as { spot: BenchSpot };
+const nodes = [
+  { x: 420, y: 772 },
+  { x: 470, y: 760 },
+  { x: 548, y: 776 },
+];
+---
+
+<g transform={moveTo(spot, 340, 728)}>
+  <rect class="ln graph" x="344" y="732" width="226" height="128" rx="2" transform="rotate(2 457 796)" />
+  <rect class="ink" x="358" y="776" width="12" height="12" rx="2" />
+  <text class="mono-ink" x="354" y="804">SINK</text>
+  {nodes.map((n) => <circle class="net-node" cx={n.x} cy={n.y} r="5" />)}
+  {nodes.map((n) => [10, 20].map((r) => <path class="ln2" d={`M${n.x - r} ${n.y - r * 0.8} A${r} ${r} 0 0 0 ${n.x - r} ${n.y + r * 0.8}`} />))}
+  <text class="hw hw--sm" x="392" y="826"><tspan x="392">listen first?</tspan><tspan x="392" dy="15">sound is slow</tspan></text>
+</g>

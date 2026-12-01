@@ -8,11 +8,14 @@ import ToolPanel from '@/components/ToolPanel.astro';
 import WebsitesShowcase from '@/components/WebsitesShowcase.astro';
 import Workbench from '@/components/work/Workbench.astro';
 import ThreadMap from '@/components/work/ThreadMap.astro';
-import { getWorkOrder, workSection, workSections, typeLabels, statusLabels, projectHref } from '@/lib/projects';
+import { getWorkOrder, workSection, workSections, typeLabels, statusLabels, statusLine, dueLabel, projectHref } from '@/lib/projects';
 import { projectWhen } from '@/lib/format';
 
 const order = await getWorkOrder();
 const sections = workSections.map((s) => ({ ...s, projects: order.filter((p) => workSection(p) === s.id) }));
+const section = (id: (typeof sections)[number]['id']) => sections.find((s) => s.id === id)!;
+// This semester's course projects, shown as their own group under the thread map.
+const courses = section('coursework').projects;
 // The client sites with a screenshot and a live address show as the home page's large rows; the
 // tools built for client businesses follow as panels.
 const showcased = (p: (typeof order)[number]) => !!(p.data.cover && p.data.links.live && p.data.client?.permission);
@@ -40,7 +43,7 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
       <nav class="filters" aria-label="Jump to a kind of work">
         <a class="filter" href="#all">All <span class="filter__n">{order.length}</span></a>
         {
-          [sections[0], sections[2], sections[1]].map((s) => (
+          [section('engineering'), section('coursework'), section('websites'), section('research')].filter((s) => s.projects.length).map((s) => (
             <a class="filter" href={`#${s.id}`}>
               {s.label} <span class="filter__n">{s.projects.length}</span>
             </a>
@@ -66,17 +69,47 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
       <div class="work-map__box"><ThreadMap projects={order} /></div>
       {/* TODO(ave): check wording. */}
       <p class="work-map__key">
-        Short names on the bench and the map: vehicle-to-vehicle (V2V), orthogonal frequency-division multiplexing (OFDM) and the
-        Office of Naval Research (ONR).
+        Short names on the bench and the map: vehicle-to-vehicle (V2V), orthogonal frequency-division multiplexing (OFDM), the
+        Office of Naval Research (ONR), and JANUS, a NATO standard for underwater acoustic communication.
       </p>
     </div>
   </section>
 
-  <section id="client-sites" class="section work-sites band-sheet" aria-labelledby="sites-title">
+  {
+    courses.length > 0 && (
+      <section id="this-semester" class="section work-courses band-sheet" aria-labelledby="courses-title">
+        <div class="wrap">
+          <div class="work-sec__head">
+            <h2 id="courses-title" class="section-title section-title--sm" data-decode>{section('coursework').label}</h2>
+            <p class="work-sec__intro">{section('coursework').intro}</p>
+          </div>
+          <ul class="cw">
+            {courses.map((p) => (
+              <li class="cw__card paper">
+                <p class="cw__meta">
+                  <span class="chip">{p.data.course}</span>
+                  <span class="chip"><span class="status-dot" aria-hidden="true" />{statusLabels[p.data.status]}</span>
+                  {dueLabel(p) && <span class="chip chip--due">{dueLabel(p)}</span>}
+                </p>
+                <h3 class="cw__title"><a class="link" href={projectHref(p)}>{p.data.title}</a></h3>
+                <p class="cw__line">{p.data.cardLine ?? p.data.summary}</p>
+                <p class="cw__foot">
+                  <a class="link" href={projectHref(p)} aria-label={`Case study: ${p.data.title}`}>Case study</a>
+                  {p.data.codeNote && <span class="cw__code">{p.data.codeNote}</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section id="client-sites" class="section work-sites band-paper" aria-labelledby="sites-title">
     <div class="wrap">
       <div class="work-sec__head">
         <h2 id="sites-title" class="section-title section-title--sm" data-decode>Client sites</h2>
-        <p class="work-sec__intro">{sections[2].intro}</p>
+        <p class="work-sec__intro">{section('websites').intro}</p>
       </div>
       <WebsitesShowcase rowsOnly firstFig={1} />
       {
@@ -96,7 +129,7 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
     </div>
   </section>
 
-  <section class="section work-index band-paper" aria-labelledby="index-title">
+  <section class="section work-index band-sheet" aria-labelledby="index-title">
     <div class="wrap">
       <div class="work-sec__head">
         <h2 id="index-title" class="section-title section-title--sm" data-decode>Every project</h2>
@@ -123,7 +156,7 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
                   </a>
                   <span class="ix__kind">{typeLabels[p.data.type]}</span>
                   <span class="ix__when">{when(p)}</span>
-                  <span class="ix__status">{statusLabels[p.data.status]}</span>
+                  <span class="ix__status">{statusLine(p)}</span>
                   <a class="ix__cs link" href={projectHref(p)} aria-label={`Case study: ${p.data.title}`}>
                     Case study
                   </a>
@@ -280,6 +313,58 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
 
   .work-map__box {
     margin-top: 1.5rem;
+  }
+
+  /* In progress this semester: one card per course project, three across on a wide screen. */
+  .cw {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 860px) {
+    .cw {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .cw__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.25rem;
+  }
+
+  .cw__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .cw__title {
+    font-size: var(--fs-18);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .cw__line {
+    color: var(--text-soft);
+  }
+
+  .cw__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin-top: auto;
+    font-size: var(--fs-15);
+  }
+
+  .cw__code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-14);
+    color: var(--muted);
   }
 
   .work-map__key {

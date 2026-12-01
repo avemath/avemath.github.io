@@ -11,13 +11,14 @@
 // one that fits), so it reads with no script. src/scripts/threadmap.ts adds the preview card on
 // hover or focus, selecting a project on the bench, the legend's highlighting and the draw-in.
 import { getImage } from 'astro:assets';
-import { type Project, typeLabels, statusLabels } from '@/lib/projects';
+import { type Project, typeLabels, statusLine } from '@/lib/projects';
 import { projectWhen } from '@/lib/format';
 import { threads, benchSpot, type Thread } from '@/lib/bench';
 import LedSpectrum from './bench/LedSpectrum.astro';
 import V2v from './bench/V2v.astro';
 import BellhopPrint from './bench/BellhopPrint.astro';
 import AbstractStack from './bench/AbstractStack.astro';
+import SmallWorld from './bench/SmallWorld.astro';
 
 interface Props {
   projects: Project[];
@@ -45,7 +46,7 @@ const cards = Object.fromEntries(
   await Promise.all(P.filter((p) => p.data.cover).map(async (p) => [p.id, (await getImage({ src: p.data.cover!, width: 480, format: 'webp', quality: 70 })).src])),
 ) as Record<string, string>;
 // Drawn stations: the mockup's icons, and the bench's own drawing where the mockup used a figure.
-const BENCH_DRAW: Record<string, any> = { 'led-audio-spectrum': LedSpectrum, 'v2v-bsm-ofdm': V2v, 'bellhop-sim': BellhopPrint, 'plv-abstract-builder': AbstractStack };
+const BENCH_DRAW: Record<string, any> = { 'led-audio-spectrum': LedSpectrum, 'v2v-bsm-ofdm': V2v, 'bellhop-sim': BellhopPrint, 'plv-abstract-builder': AbstractStack, 'ee7798-small-world-acoustic': SmallWorld };
 
 type Shape = 'h' | 'v';
 const geo = (shape: Shape) => {
@@ -53,7 +54,9 @@ const geo = (shape: Shape) => {
   if (shape === 'h') {
     // Stations end well short of the right edge so the last label, turned up and to the right, stays
     // inside the map; a smaller radius keeps a clear gap between neighboring capsules.
-    const W = 1200, H = 600, x0 = 190, x1 = 1060, y0 = 200, LG = 74, R = 23;
+    // A fixed step between stations, so their halos (R + 4 each side) keep at least 6 units clear
+    // however many projects there are; the drawing widens with the count (1265 at 18, Dec 1).
+    const R = 20, STEP = 55, x0 = 190, x1 = x0 + STEP * (n - 1), W = Math.max(1200, x1 + 140), H = 600, y0 = 200, LG = 74;
     return { W, H, R, LG, pos: (i: number, ln: number) => [x0 + (i * (x1 - x0)) / (n - 1), y0 + ln * LG] as [number, number] };
   }
   const W = 420, H = n * 78 + 90, x0 = 36, y0 = 50, LG = 42, R = 17;
@@ -78,7 +81,7 @@ const build = (shape: Shape) => {
     const a = g.pos(idx[0], lane[t.id]);
     const b = g.pos(idx[idx.length - 1], lane[t.id]);
     const running = P[idx[idx.length - 1]].data.status !== 'complete';
-    const end = v ? [b[0], g.H - 26] : [1185, b[1]];
+    const end = v ? [b[0], g.H - 26] : [g.W - 15, b[1]];
     return { t, a, b, running, end };
   });
   const stations = P.map((p, i) => {
@@ -158,7 +161,7 @@ const V_ = build('v');
             now
           </text>
         ) : (
-          <text class="tmap__yrtext" x="1185" y={g.pos(0, threads.length - 1)[1] + 80} text-anchor="middle">
+          <text class="tmap__yrtext" x={g.W - 15} y={g.pos(0, threads.length - 1)[1] + 80} text-anchor="middle">
             now
           </text>
         )}
@@ -172,7 +175,7 @@ const V_ = build('v');
               class="tmap__stn"
               tabindex="0"
               role="button"
-              aria-label={`${p.data.title}, ${when(p)}, ${statusLabels[p.data.status]}. Show it on the bench.`}
+              aria-label={`${p.data.title}, ${when(p)}, ${statusLine(p)}. Show it on the bench.`}
               data-stn={p.id}
               data-lines={p.data.threads.join(' ')}
               data-i={s.i}

@@ -4,6 +4,9 @@ import Icon from '@/components/Icon.astro';
 import Terms from '@/components/Terms.astro';
 import experience from '@/data/experience.json';
 import skills from '@/data/skills.json';
+// skills.json holds the two skill groups, then one-line notes that print under them on the résumé only.
+const groups = skills.flatMap((g) => ('items' in g && g.items ? [{ resume: g.resume!, items: g.items }] : []));
+const notes = skills.flatMap((g) => ('note' in g ? [g.note] : []));
 import site from '@/data/site.json';
 import { formatRange, formatMonth } from '@/lib/format';
 
@@ -135,7 +138,7 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
         <h2 id="r-skills" class="r-h">Skills</h2>
         <dl class="r-skills">
           {
-            skills.map((g) => (
+            groups.map((g) => (
               <div>
                 <dt>{g.resume}:</dt>
                 {/* Real commas, not CSS ones, so the text and screen readers get a pause between skills. */}
@@ -144,6 +147,8 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
             ))
           }
         </dl>
+        {/* TODO(ave): check wording (the note line comes from src/data/skills.json). */}
+        {notes.map((n) => <p class="r-skills__note">{n}</p>)}
       </section>
     </article>
 
@@ -338,10 +343,17 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
     color: var(--text-soft);
   }
 
+  .r-skills__note {
+    margin-top: 0.35rem;
+    font-size: var(--fs-15);
+    color: var(--text-soft);
+  }
+
   @media print {
     @page {
       size: letter;
-      margin: 0.3in 0.5in;
+      /* 0.25in top and bottom since the skills note line (Dec 1), to hold one page. */
+      margin: 0.25in 0.5in;
     }
 
     .wrap {
@@ -386,7 +398,7 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
     }
 
     .r-item {
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
     }
 
     .r-title {
@@ -401,7 +413,8 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
     /* Hanken Grotesk has no narrow width to fall back on, so the print size is 8.5pt to hold one page. */
     .r-sub,
     .r-list,
-    .r-skills {
+    .r-skills,
+    .r-skills__note {
       font-size: 8.5pt;
       color: #111;
     }
@@ -414,6 +427,10 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
     .r-skills {
       gap: 0.1rem;
       margin-top: 0.35rem;
+    }
+
+    .r-skills__note {
+      margin-top: 0.1rem;
     }
 
     .resume {

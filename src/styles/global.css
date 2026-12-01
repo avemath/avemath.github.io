@@ -415,6 +415,20 @@
   color: var(--accent-ink);
 }
 
+/* An ongoing project's due date, beside its In progress chip. */
+.chip--due {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Where the code link would be when the repo is private: "Code private (course project)". */
+.case__code-note {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-14);
+  color: var(--muted);
+}
+
 .status-dot {
   width: 0.45rem;
   height: 0.45rem;

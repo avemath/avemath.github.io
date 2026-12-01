@@ -23,6 +23,13 @@ const projects = defineCollection({
       sameMonth: z.number().default(0),
       period: z.object({ start: month, end: month.optional() }),
       status: z.enum(['live', 'ongoing', 'complete', 'archived']),
+      // A course project: the course's number, as "EE 7615". Course projects are grouped on /work/
+      // under "In progress this semester" while they are ongoing.
+      course: z.string().optional(),
+      // When an ongoing project is due, shown beside its "In progress" label.
+      due: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD').optional(),
+      // Shown where the code link would go when the repo is private, as "Code private (course project)".
+      codeNote: z.string().optional(),
       summary: z.string().max(200),
       // The social card's one line, cut from the summary (public/og/, scripts/render-assets.mjs).
       cardLine: z.string().max(70).optional(),

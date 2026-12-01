@@ -1,0 +1,20 @@
+---
+// EE 7798 as a small-world ring: nodes around a circle linked to their neighbors, plus one long
+// shortcut across, with a tag for the cost a long link pays underwater.
+import { moveTo, type BenchSpot } from '@/lib/bench';
+const { spot } = Astro.props as { spot: BenchSpot };
+const N = 12;
+const cx = 690;
+const cy = 794;
+const R = 54;
+const pts = Array.from({ length: N }, (_, k) => [cx + R * Math.cos((k / N) * 2 * Math.PI - Math.PI / 2), cy + R * Math.sin((k / N) * 2 * Math.PI - Math.PI / 2)]);
+const f = (v: number) => v.toFixed(1);
+---
+
+<g transform={moveTo(spot, 620, 728)}>
+  <rect class="ln" x="624" y="732" width="196" height="128" rx="4" />
+  {pts.map((p, k) => <line class="net-link" x1={f(p[0])} y1={f(p[1])} x2={f(pts[(k + 1) % N][0])} y2={f(pts[(k + 1) % N][1])} />)}
+  <line class="ink-line" x1={f(pts[1][0])} y1={f(pts[1][1])} x2={f(pts[7][0])} y2={f(pts[7][1])} style="stroke:var(--rose);stroke-dasharray:4 3" />
+  {pts.map((p) => <circle class="net-node" cx={f(p[0])} cy={f(p[1])} r="4" />)}
+  <text class="mono-ink" x="756" y="752">ETX</text>
+</g>
