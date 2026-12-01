@@ -1,6 +1,7 @@
 {
   "_todo": [
     "TODO(ave): check wording of the FILM note (Nov 15: Grandma Joyce added back now that notes have no headings).",
+    "TODO(ave): check wording of the Operating environment, Known issues and Compatibility rows (Dec 1: the datasheet is all first person now).",
     "TODO(ave): pins with no photo show a line drawing in the print frame (only NC, pin 12, on purpose). To change a print, set photo to a path under src/assets/ and add an alt."
   ],
   "feature": {
@@ -19,7 +20,7 @@
     },
     {
       "key": "Operating environment",
-      "value": "Outdoors preferred. Performance improves noticeably after a bike ride."
+      "value": "Outdoors preferred. My performance improves noticeably after a bike ride."
     },
     {
       "key": "Screen time",
@@ -27,11 +28,11 @@
     },
     {
       "key": "Known issues",
-      "value": "Buys project kits faster than she builds them."
+      "value": "I buy project kits faster than I build them."
     },
     {
       "key": "Compatibility",
-      "value": "Equally into cute things and The Matrix. Gets along with cats, plants, and anyone who will talk about either."
+      "value": "I'm equally into cute things and The Matrix. I get along with cats, plants, and anyone who will talk about either."
     }
   ],
   "pins": [

@@ -167,7 +167,7 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
           />
           <Fragment slot="text">
             <p>
-              Type a message and watch it cross a pane of water as a JANUS style FH-BFSK packet: each bit is one 6.25 ms chip that hops between
+              Type a message and watch it cross a pane of water as a <Term term="JANUS" /> style <Term term="FH-BFSK" /> packet: each bit is one 6.25 ms chip that hops between
               13 tone pairs. Noise, a surface echo and Doppler act on the real waveform, and a real detector decodes it on the far side.
             </p>
             <div class="sig-note"><MarginNote where="signals" /></div>
@@ -179,8 +179,7 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
         </FigureCard>
       </div>
 
-      <p class="projects__more">Two more below, then the research.</p>
-
+      {/* TODO(ave): check wording (Dec 1: deleted "Two more below, then the research."). */}
       <ul class="minis">
         <li class="mini paper" data-proj="/work/bellhop-sim/">
           <div class="fig__bar mini__bar">
@@ -198,7 +197,8 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
               <a href="/research/#bellhop">Drawing</a>
               <a href="https://github.com/avemath/bellhopSim">Code</a>
             </p>
-            <p class="mini__text">An interactive BELLHOP (a standard model of how sound travels underwater) simulator, built around the Munk deep-ocean case, with the three physics bugs I found and fixed.</p>
+            {/* TODO(ave): check wording. */}
+            <p class="mini__text">An interactive simulator built on BELLHOP, a standard model of how sound travels underwater. It's built around the Munk deep-ocean case, with the three physics bugs I found and fixed.</p>
           </div>
           <p class="fig__try">Open the figures and the fixes.</p>
         </li>
@@ -252,11 +252,13 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
   }
 
   :global(html:not(.cv-off)) .about-t {
-    contain-intrinsic-size: auto 950px;
+    contain-intrinsic-size: auto 990px;
   }
 
+  /* The phone placeholder is the tallest phone width's (320), so nothing inside can run past the
+     section's edge before it has been laid out. */
   :global(html:not(.cv-off)) #projects {
-    contain-intrinsic-size: auto 6800px;
+    contain-intrinsic-size: auto 7300px;
   }
 
   :global(html:not(.cv-off)) .below {
@@ -264,7 +266,7 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
   }
 
   :global(html:not(.cv-off)) #websites {
-    contain-intrinsic-size: auto 4750px;
+    contain-intrinsic-size: auto 4550px;
   }
 
   :global(html:not(.cv-off)) #toolbox {
@@ -281,11 +283,11 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
     }
 
     :global(html:not(.cv-off)) #projects {
-      contain-intrinsic-size: auto 5200px;
+      contain-intrinsic-size: auto 4900px;
     }
 
     :global(html:not(.cv-off)) #websites {
-      contain-intrinsic-size: auto 5100px;
+      contain-intrinsic-size: auto 4750px;
     }
 
     :global(html:not(.cv-off)) #toolbox {
@@ -303,7 +305,7 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
     }
 
     :global(html:not(.cv-off)) #projects {
-      contain-intrinsic-size: auto 3750px;
+      contain-intrinsic-size: auto 3550px;
     }
 
     :global(html:not(.cv-off)) .below {
@@ -311,7 +313,7 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
     }
 
     :global(html:not(.cv-off)) #websites {
-      contain-intrinsic-size: auto 3750px;
+      contain-intrinsic-size: auto 3150px;
     }
 
     :global(html:not(.cv-off)) #toolbox {
@@ -372,12 +374,6 @@ const hopY = (hz: number) => 12 + ((F_HIGH - hz) / (F_HIGH - F_LOW)) * 96;
     margin-top: 0.75rem;
     font-size: var(--fs-13);
     font-style: italic;
-    color: var(--muted);
-  }
-
-  .projects__more {
-    margin-top: 1.75rem;
-    font-size: var(--fs-15);
     color: var(--muted);
   }
 

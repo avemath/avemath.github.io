@@ -138,7 +138,8 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
             skills.map((g) => (
               <div>
                 <dt>{g.resume}:</dt>
-                <dd>{g.items.map((item) => <span class="r-skill"><Terms text={item} /></span>)}</dd>
+                {/* Real commas, not CSS ones, so the text and screen readers get a pause between skills. */}
+                <dd>{g.items.map((item, i) => <span class="r-skill">{i > 0 && ', '}<Terms text={item} /></span>)}</dd>
               </div>
             ))
           }
@@ -335,10 +336,6 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
 
   .r-skills dd {
     color: var(--text-soft);
-  }
-
-  .r-skill + .r-skill::before {
-    content: ', ';
   }
 
   @media print {

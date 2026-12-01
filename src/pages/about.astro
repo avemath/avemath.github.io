@@ -74,9 +74,10 @@ import ida from '@/assets/about/polaroid-ida.jpg';
         and a <a class="link" href="/work/v2v-bsm-ofdm/">radio link</a> I built on two software-defined radios for my communications design course.
         That radio project is why Dr. Aldo Duarte recommended me for the <a class="link" href="/work/onr-intelligent-data-management/">Office of Naval Research project</a> I work on now.
       </p>
+      {/* TODO(ave): check wording. */}
       <p>
         Websites happened on the side. The first was for a bridal alterations studio, then a land services firm, our family's nonprofit, and a
-        portfolio for a senior in mechanical engineering at LSU. Now I keep all four running.
+        student's portfolio. Now I keep all four running.
       </p>
     </div>
     <div class="ab-side">
@@ -349,6 +350,37 @@ import ida from '@/assets/about/polaroid-ida.jpg';
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     padding: 0.5rem;
+  }
+
+  /* From 1000px the prints take two columns: the build-night print floats right beside the Tiger
+     Stadium print, and the graduation pair runs under both. Stacked one above the other, they ran
+     far taller than the story and left a blank stretch under it. Between 960 and 1000px the story
+     column is narrow and tall enough to sit beside the stack. After the one-column rules above, so
+     these win. */
+  @media (min-width: 1000px) {
+    .ab-side :global(.ab-side__build) {
+      float: right;
+      width: calc(50% - 0.75rem);
+      margin: 0 0 1.75rem;
+    }
+
+    .ab-grad :global(.ab-grad__lead) {
+      width: calc(50% - 0.75rem);
+      max-width: none;
+      margin-left: 0;
+    }
+
+    .ab-grad__pair {
+      clear: both;
+    }
+
+    /* On a wide screen the column grows faster than the story gets taller, so it stops at 30rem
+       and sits at the right edge. */
+    .ab-side {
+      width: 100%;
+      max-width: 30rem;
+      justify-self: end;
+    }
   }
 
   .ab-grad__cap {

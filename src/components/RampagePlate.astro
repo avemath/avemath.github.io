@@ -28,11 +28,10 @@ import photo from '@/assets/projects/rampage/shop-lid.jpg';
   <div class="rp__text">
     <p class="eyebrow rp__eyebrow">Senior design capstone, 1st overall in the Bengal Bot Brawl</p>
     <h3 id="rampage-title" class="rp__title" data-decode>RAMpage</h3>
+    {/* TODO(ave): check wording (Dec 1: the activation limit, the push force and the fail safe now live on the case study only). */}
     <p class="rp__body">
-      A 30 lb combat robot with a pneumatic plow. I wrote the control software: a Pico W reads the radio control (RC) receiver with hardware interrupts,
-      sequences the inlet and exhaust valves, and holds a hard limit of 17 activations in firmware, of which about the first six push with
-      at least 30 lbf before reservoir pressure drops. A kill, a lost signal or an error opens the exhaust and cuts the receiver's power
-      through a solid-state relay.
+      A 30 lb combat robot with a pneumatic plow. I wrote the control software: a Pico W reads the radio control (RC) receiver with
+      hardware interrupts and sequences the inlet and exhaust valves.
     </p>
     <div class="rp__actions">
       <a class="btn btn--primary" href="/work/rampage/#fire">Fire the plow</a>
@@ -109,7 +108,9 @@ import photo from '@/assets/projects/rampage/shop-lid.jpg';
     display: none;
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  /* Touch screens have no hover, and a tap opens the case study, so the hint would promise
+     something a finger can't do. */
+  @media (prefers-reduced-motion: reduce), (hover: none) {
     .rp__hint {
       display: none;
     }

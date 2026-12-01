@@ -2,8 +2,8 @@
 // The signal panel: the hero's preamble as tone bars, read with scope cursors (src/scripts/
 // signal-panel.ts). With `empty`, as on the 404 page, it shows the same scope with no signal:
 // the grid and the cursors, a readout of dashes, and no sound.
-import { CHIPS, CHIP_MS, DURATION_MS } from '@/lib/preamble';
-import { F_HIGH, F_LOW, PAIRS } from '@/lib/fhbfsk';
+import { CHIPS, CHIP_MS } from '@/lib/preamble';
+import { F_HIGH, F_LOW } from '@/lib/fhbfsk';
 
 interface Props {
   empty?: boolean;
@@ -20,7 +20,10 @@ const { empty = false } = Astro.props;
     <span class="sig__cur sig__cur--h" data-sig-h aria-hidden="true"></span>
     <p class="sig__read mono" data-sig-read aria-hidden="true"></p>
     <p class="sig__cap mono" id="sig-cap">{empty ? 'No carrier, 2 kHz / div' : 'FH-BFSK preamble, JANUS band, 2 kHz / div'}</p>
-    <p class="sig__hint" data-sig-hint>move the mouse to read the signal</p>
+    {/* TODO(ave): check wording. */}
+    <p class="sig__hint" data-sig-hint>
+      <span class="sig__do sig__do--mouse">move the mouse to read the signal</span>{!empty && <span class="sig__do sig__do--touch">tap Hear it to listen</span>}
+    </p>
     {
       !empty && (
         <button type="button" class="sig__play btn btn--small" data-sig-play aria-pressed="false">
@@ -37,15 +40,10 @@ const { empty = false } = Astro.props;
   {
     !empty && (
   <figcaption class="sig__note">
+    {/* TODO(ave): check wording (Dec 1: the technical second line moved to Fig. R2 on /research/). */}
     <span class="sig__plain">
       This is the preamble an underwater modem sends before it talks.
       <span class="sig__do sig__do--mouse">Move your mouse to read it.</span><span class="sig__do sig__do--touch">Tap Hear it to listen.</span>
-    </span>
-    <span class="sig__tech">
-      {/* TODO(ave): check wording. */}
-      {DURATION_MS} ms on air, played with each chip ten times longer and each tone three octaves lower, so it isn't shrill. The band, the {PAIRS} tone pairs and the chip length follow JANUS, the NATO
-      standard for underwater modems; the scheme is frequency-hopping binary frequency-shift keying (FH-BFSK), and the hop order is
-      the playground's own.
     </span>
   </figcaption>
     )
@@ -156,13 +154,8 @@ const { empty = false } = Astro.props;
     bottom: 0.85rem;
   }
 
-  /* Touch screens have no cursors to move, and a narrow scope has no room beside Hear it. */
-  @media (hover: none) {
-    .sig__hint {
-      visibility: hidden;
-    }
-  }
-
+  /* A narrow scope has no room for the hint beside Hear it. On a touch screen the hint names Hear it
+     instead of the cursors (see .sig__do below); the empty scope has nothing to tap, so it says nothing. */
   @container (max-width: 27rem) {
     .sig__hint {
       visibility: hidden;
@@ -213,11 +206,8 @@ const { empty = false } = Astro.props;
     font-size: var(--fs-15);
   }
 
-  .sig__tech {
-    font-size: var(--fs-14);
-  }
 
-  /* The second sentence of the caption matches the device: a mouse reads, a finger listens. */
+  /* The hint and the caption's second sentence match the device: a mouse reads, a finger listens. */
   .sig__do--touch {
     display: none;
   }

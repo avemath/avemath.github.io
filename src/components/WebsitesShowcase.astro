@@ -4,7 +4,8 @@ import Terms from '@/components/Terms.astro';
 // on one side, what the business needed, what I did and a few numbers on the other. Only sites
 // whose owner gave permission (client.permission) are shown. Because of ADAM and Grace Mae each
 // carry a working piece of the site, run from its real code (see src/components/live). A client's
-// quote, when src/data/sites.json has one, gets its own pull-quote band after their site.
+// quote, when src/data/sites.json has one marked "approved": true (the owner's own words, and they
+// agreed to be quoted), gets its own pull-quote band after their site. Any other quote stays hidden.
 import BrowserFrame from './BrowserFrame.astro';
 import Icon from './Icon.astro';
 import AdamLive from './live/AdamLive.astro';
@@ -40,7 +41,8 @@ const siteData = (id: string) => sitesData.find((s) => s.slug === id);
       !rowsOnly && (
         <>
         <h2 id="websites-title" class="section-title web__title" data-decode>Websites I built and keep running</h2>
-        <p class="section-lede sites-lede">Small businesses, a nonprofit and a senior in mechanical engineering at LSU. Fast, accessible, and the owners update their own content.</p>
+        {/* TODO(ave): check wording. */}
+        <p class="section-lede sites-lede">Sites for small businesses, a nonprofit and a student's portfolio. Fast, accessible, and the owners update their own content.</p>
         </>
       )
     }
@@ -126,7 +128,7 @@ const siteData = (id: string) => sitesData.find((s) => s.slug === id);
                   </div>
                 </div>
               </li>
-              {data?.quote && (
+              {data?.quote && 'approved' in data && data.approved === true && (
                 <li class="pq">
                   <figure>
                     <blockquote class="pq__text">

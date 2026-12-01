@@ -3,18 +3,11 @@
 // V2V_TXRXf.m runs them (src/lib/v2v-stages.ts). Picking a stage shows what it does and the
 // signal after it, computed in the browser by src/lib/ofdm-rx.ts, the port of the MATLAB
 // receiver. No raw capture was kept from the radios, so the live view is simulated; the five
-// hardware runs sit under it as a table.
+// hardware runs are a table on the case study, and one line here.
 import { v2vStages } from '@/lib/v2v-stages';
 
 const stages = v2vStages.map(({ key, name, text, io, look }) => ({ key, name, text, io, look }));
 const first = stages.findIndex((s) => s.key === 'pll');
-const runs = [
-  { run: 1, dist: '6 in', obs: 'none', snr: '8.2 / 8.2' },
-  { run: 2, dist: '3 in', obs: 'none', snr: '7.6 / 7.7' },
-  { run: 3, dist: '6 in', obs: 'a hand', snr: '7.5 / 7.6' },
-  { run: 4, dist: '6 in', obs: 'a laptop lid', snr: '7.5 / 7.6' },
-  { run: 5, dist: '6 in', obs: 'around a corner, no line of sight', snr: '7.3 / 7.1' },
-];
 ---
 
 <div class="cf" data-cf>
@@ -51,20 +44,12 @@ const runs = [
   <p class="fig__try"><span class="on-mouse">Hover</span><span class="on-touch">Tap</span> a stage, then step through to the brake warning.</p>
   <div class="cf__runs">
     <p class="cf__foot">
-      {/* TODO(ave): check wording. */}
+      {/* TODO(ave): check wording (Dec 1: the five-run table moved to the case study only). */}
       The view above is simulated in the browser: one packet with 5 kHz of carrier frequency offset (CFO) and an 18 decibel (dB)
       signal-to-noise ratio (SNR). No raw capture was kept from the radios. The other short names are the phase-locked loop (PLL), the
       minimum mean square error (MMSE) equalizer and the Basic Safety Message (BSM). Run 4's figures for every stage are under How it
-      works. The five over-the-air runs, all at a bit error rate (BER) of 0.0000:
+      works. All five over-the-air runs decoded with zero bit errors.
     </p>
-    <table class="cf__table">
-      <thead>
-        <tr><th scope="col">Run</th><th scope="col">Apart</th><th scope="col">Between the radios</th><th scope="col">corrSNR, dB<span class="sr-only">, car 1 then car 2</span><span aria-hidden="true"> (car 1 / 2)</span></th></tr>
-      </thead>
-      <tbody>
-        {runs.map((r) => <tr><td>{r.run}</td><td>{r.dist}</td><td>{r.obs}</td><td>{r.snr}</td></tr>)}
-      </tbody>
-    </table>
   </div>
   <script type="application/json" data-cf-stages set:html={JSON.stringify(stages)} />
 </div>
@@ -240,34 +225,6 @@ const runs = [
   .cf__foot {
     font-size: var(--fs-14);
     color: var(--text-soft);
-  }
-
-  .cf__table {
-    width: 100%;
-    margin-top: 0.5rem;
-    border-collapse: collapse;
-    font-size: var(--fs-14);
-  }
-
-  .cf__table th,
-  .cf__table td {
-    padding: 0.3rem 0.6rem 0.3rem 0;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-    vertical-align: top;
-  }
-
-  .cf__table th {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .cf__table td:first-child,
-  .cf__table td:last-child {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
   }
 
   .cf__cap {

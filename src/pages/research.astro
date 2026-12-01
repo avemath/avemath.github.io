@@ -8,6 +8,7 @@ import SoundRace from '@/components/research/SoundRace.astro';
 import PoolPing from '@/components/research/PoolPing.astro';
 import Seafloor from '@/components/research/Seafloor.astro';
 import arrivalsData from '@/data/bellhop-arrivals.json';
+import { DURATION_MS } from '@/lib/preamble';
 
 // Fig. R3 (BELLHOP arrivals view): every arrival from the bellhopSim comms scenario (1000 m of water, sand bottom, source
 // at 50 m, receiver 15 km away at 100 m, 3.5 kHz), recomputed with BELLHOP using the repo's own
@@ -98,7 +99,8 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
           <figure class="rfig plate" data-perch="net" data-perch-x="0.85">
             <div class="fig__bar">
               <p class="fig__label">Platform network</p>
-              <p class="fig__label">hover a node</p>
+              {/* TODO(ave): check wording. */}
+              <p class="fig__label"><span class="on-mouse">hover</span><span class="on-touch">tap</span> a node</p>
             </div>
             <div class="net" data-net data-draw data-fig>
               <svg viewBox="0 0 100 90" preserveAspectRatio="none" class="net__links" aria-hidden="true">
@@ -114,7 +116,8 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
               <script type="application/json" data-net-nodes set:html={JSON.stringify(nodes.map(({ id, text }) => ({ id, text })))} />
             </div>
             {/* Under the drawing, not on it, so no node can cover it at any width. */}
-            <p class="net__read" id="net-read" data-net-read aria-live="polite">Hover or focus a node.</p>
+            {/* TODO(ave): check wording. */}
+            <p class="net__read" id="net-read" data-net-read aria-live="polite"><span class="on-mouse">Hover</span><span class="on-touch">Tap</span> or focus a node.</p>
             <figcaption class="plate__cap">
               {/* TODO(ave): check wording (the node list). */}
               <b>Fig. R1.</b> A drawing of the kind of network the project is about, not project data: a ship, a buoy, an autonomous
@@ -155,6 +158,9 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
               <b>Fig. R2.</b> One message as a frequency-hopping binary frequency-shift keying (FH-BFSK) packet in the style of JANUS, the
               NATO standard for underwater acoustic communication: close ripples for a 1, wide ones for a 0, each bit a 6.25 ms chip
               hopping between 13 tone pairs. The modem math runs in your browser.
+              {/* TODO(ave): check wording (Dec 1: moved here from the home hero's caption). */}
+              The preamble on the home page uses the same band, tone pairs and chip length: {DURATION_MS} ms on air, played with each chip
+              ten times longer and each tone three octaves lower, so it isn't shrill. Its hop order is the playground's own.
             </figcaption>
           </figure>
         </div>
@@ -216,7 +222,8 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
                     <rect class="arr-sketch__src" x="20" y="34" width="8" height="8" />
                     <rect class="arr-sketch__rx" x="192" y="40" width="8" height="8" />
                   </svg>
-                  <p class="arr-sketch__read mono" id="arr-read" aria-live="polite" data-arr-read>Hover an arrival, or focus the chart and use the arrow keys.</p>
+                  {/* TODO(ave): check wording. */}
+                  <p class="arr-sketch__read mono" id="arr-read" aria-live="polite" data-arr-read><span class="on-mouse">Hover</span><span class="on-touch">Tap</span> an arrival, or focus the chart and use the arrow keys.</p>
                 </div>
               </div>
               <script type="application/json" data-arr-data set:html={JSON.stringify(ch.arrivals)} />

@@ -43,6 +43,8 @@ const { n = 'VIII', compact = false, bits = false } = Astro.props;
       {bits && (
         <div class="pg__spec-wrap">
           <canvas class="pg__spec" data-pg-spec role="img" aria-label={`Spectrogram of the received signal from ${F_LOW} to ${F_HIGH}\u00a0Hz: each chip is a short dash at its tone, hopping up and down the band.`} />
+          {/* TODO(ave): check wording. */}
+          <p class="pg__spec-idle mono">Press Send a packet to see the signal</p>
           <p class="pg__spec-k mono">
             <span>{(F_HIGH / 1000).toFixed(1)} kHz</span>
             <span>spectrogram, received</span>
@@ -115,6 +117,8 @@ const { n = 'VIII', compact = false, bits = false } = Astro.props;
 
   <div class="pg__spec-wrap">
     <canvas class="pg__spec" data-pg-spec role="img" aria-label={`Spectrogram of the received signal from ${F_LOW} to ${F_HIGH}\u00a0Hz: each chip is a short dash at its tone, hopping up and down the band.`}></canvas>
+    {/* TODO(ave): check wording. */}
+    <p class="pg__spec-idle mono">Press Send to see the signal</p>
     <p class="pg__spec-k mono"><span>{(F_HIGH / 1000).toFixed(1)} kHz</span><span>spectrogram, received</span><span>{(F_LOW / 1000).toFixed(2)} kHz</span></p>
   </div>
 
@@ -338,6 +342,32 @@ const { n = 'VIII', compact = false, bits = false } = Astro.props;
     border: 1px solid var(--rule);
     background: var(--screen);
     image-rendering: pixelated;
+  }
+
+  /* Before the first send the spectrogram is an idle screen, not an empty box: faint grid lines
+     and one line of text, in the screen's own inks (dark in both themes, see tokens.css). The axis
+     labels sit under it in .pg__spec-k. Gone once a packet is on its way. */
+  .pg__spec-wrap {
+    position: relative;
+  }
+
+  .pg__spec-idle {
+    position: absolute;
+    inset: 1px 1px auto;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding-inline: 0.5rem;
+    font-size: var(--fs-12);
+    text-align: center;
+    color: var(--screen-muted);
+    background: repeating-linear-gradient(to bottom, transparent 0 13px, var(--screen-line) 13px 14px);
+    pointer-events: none;
+  }
+
+  .pg:not([data-state='idle']) .pg__spec-idle {
+    display: none;
   }
 
   .pg__spec-k {
