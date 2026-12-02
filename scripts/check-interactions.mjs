@@ -116,6 +116,13 @@ const test = async (name, fn) => {
     inTest = false;
     // Each test starts from a clean browser: nothing left open by this one carries into the next.
     await Promise.all([...openPages].map((p) => p.close().catch(() => {})));
+    // The WebGL browser closes with the test that opened it. Left open, it sat beside the plain one
+    // for the rest of the run, the suite's biggest use of memory.
+    if (glBrowserP) {
+      const gl = glBrowserP;
+      glBrowserP = null;
+      await (await gl).close().catch(() => {});
+    }
   }
   if (problems === before) passed.push(name);
 };

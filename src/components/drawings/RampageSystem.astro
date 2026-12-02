@@ -16,7 +16,7 @@ import Drawing from './Drawing.astro';
 <Drawing
   title="RAMpage: two independent controllers"
   label="RAMpage's system: the RC receiver drives the ESC directly and feeds the Pico W, which fires the valves and opens the exhaust on a kill, a lost signal or an error, while a Pi 4B streams camera video over UDP to the driver's laptop."
-  viewBox="0 0 640 330"
+  viewBox="0 0 640 298"
   legend={[
     'The Pico W reads the kill switch (CH5, GP18) and the trigger (CH6, GP19) with hardware pin interrupts. Trigger to solenoid: 31.5 ms on average.',
     'It runs the valve sequence: exhaust (GP14) open 50 ms, closed, a 50 ms dwell, both inlets (GP15) open 400 ms, exhaust open again to vent.',
@@ -47,29 +47,30 @@ import Drawing from './Drawing.astro';
   <text class="t" x="486" y="132">Drive motors</text>
   <text class="t t--muted" x="486" y="149">650 Kv brushless</text>
 
-
   <path class="s s--hot" pathLength="1" d="M166 46 H246"></path>
   <text class="t t--mono t--hot" x="172" y="40">CH5, CH6</text>
   <path class="s s--hot" pathLength="1" d="M396 46 H474"></path>
   <path class="s" pathLength="1" d="M140 86 V135 H246"></path>
   <path class="s" pathLength="1" d="M396 135 H474"></path>
 
-  <rect class="s f" pathLength="1" x="16" y="236" width="150" height="62"></rect>
-  <text class="t" x="28" y="260">Pi 4B and camera</text>
-  <text class="t t--muted" x="28" y="278">fisheye, Picamera2</text>
+  <rect class="s f" pathLength="1" x="16" y="204" width="150" height="62"></rect>
+  <text class="t" x="28" y="228">Pi 4B and camera</text>
+  <text class="t t--muted" x="28" y="246">fisheye, Picamera2</text>
 
-  <rect class="s f" pathLength="1" x="474" y="236" width="150" height="62"></rect>
-  <text class="t" x="486" y="260">Driver laptop</text>
-  <text class="t t--muted t--mono" x="486" y="278">video_direct.py</text>
+  <rect class="s f" pathLength="1" x="474" y="204" width="150" height="62"></rect>
+  <text class="t" x="486" y="228">Driver laptop</text>
+  <text class="t t--muted t--mono" x="486" y="246">video_direct.py</text>
 
-  <path class="s s--dash" pathLength="1" d="M166 267 H474"></path>
-  <text class="t t--mono" x="226" y="259">UDP port 5000, via Tailscale</text>
+  <path class="s s--dash" pathLength="1" d="M166 235 H474"></path>
+  <text class="t t--mono" x="226" y="227">UDP port 5000, via Tailscale</text>
 
-  <path class="s s--soft s--dash" pathLength="1" d="M200 214 H624"></path>
-  <text class="t t--muted" x="232" y="230">weapon above, video below: nothing crosses this line</text>
+  <path class="s s--soft s--dash" pathLength="1" d="M200 182 H624"></path>
+  <text class="t t--muted" x="232" y="198">weapon above, video below: nothing crosses this line</text>
 
   <g class="co"><circle cx="206" cy="62" r="10"></circle><text x="206" y="66">1</text></g>
   <g class="co"><circle cx="435" cy="62" r="10"></circle><text x="435" y="66">2</text></g>
-  <g class="co"><circle cx="320" cy="282" r="10"></circle><text x="320" y="286">3</text></g>
-  <g class="co"><circle cx="320" cy="92" r="10"></circle><text x="320" y="96">4</text></g>
+  <g class="co"><circle cx="320" cy="250" r="10"></circle><text x="320" y="254">3</text></g>
+  <!-- Callout 4 sits in the clear space left of the ESC, with a short leader up to the Pico W. -->
+  <path class="s s--soft" pathLength="1" d="M215 99 L258 74"></path>
+  <g class="co"><circle cx="206" cy="104" r="10"></circle><text x="206" y="108">4</text></g>
 </Drawing>
