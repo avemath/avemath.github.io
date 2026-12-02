@@ -36,13 +36,15 @@ gallery:
     caption: The build. The examiner confirms they checked every row, then one PDF comes out with the documents attached and linked.
 metrics:
   - { label: Version, value: "0.3" }
-  - { label: Unit test checks, value: "950" }
+  - { label: Unit test checks, value: "2,117" }
   - { label: Practice tour cards, value: "39" }
 client:
   name: Petro Land Ventures, Inc.
   kind: Land services firm, Duncansville, PA
   permission: true
 threads: [web, land]
+# TODO(ave): check wording (Dec 1: the "Since October" sentence in "What I built", from the tool's commits of Nov 8).
+# TODO(ave): check this number: 2,117 unit test checks (144 files, all passing, run Dec 1 at commit 2da8e96). The tour is still 39 cards (its own test asserts 39 steps).
 # TODO(ave): check wording (Nov 15: restructured for the business owner; the technical details moved to Under the hood; the reading-step line is kept as approved).
 ---
 
@@ -54,7 +56,7 @@ A land abstract is slow, manual work, and it's easy to get wrong. Someone pulls 
 
 **Six steps, and a person checks each one.** Documents, Read, Run sheet, Ownership Report, Links and Build sit on a rail on the left. The tool does the first draft; the examiner confirms every row, and the build won't run until they tick a box saying they checked each row against its document. A gap in the report stays a placeholder such as [DATE] instead of a guess.
 
-**The finished pieces, ready to send.** It produces the Excel run sheet, the Ownership Report as PDF and Word, and one abstract PDF with every document attached and linked. A second mode adds the attachments and links to an abstract that was already finished in Word.
+**The finished pieces, ready to send.** It produces the Excel run sheet, the Ownership Report as PDF and Word, and one abstract PDF with every document attached and linked. A second mode adds the attachments and links to an abstract that was already finished in Word. Since October it has added a template set for each client's report layout, a backup file for each job, and a spend limit per job for the optional reading step.
 
 **Private by default.** The whole site sits behind a login with a one-time code sent to an approved email address, and the list of who can sign in changes without a code change. The work happens on the person's own computer, with no cloud copy.
 
@@ -69,4 +71,4 @@ A stack of county records becomes a linked abstract in six steps, with the exami
 - **Everything runs in the browser.** PDF reading, OCR for scans with no text layer, the run sheet checks, the report, Excel and Word output, and the linked PDF are all built on the person's computer. Jobs live in the browser's own storage, with no cloud copy.
 - **One optional step leaves the computer.** An optional AI reading step can turn each document into fields. It's off every time the page opens. When it's on, a small server passes each document through and stores nothing, and its logs never include names, file names or document text. With it off, the server is never called.
 - The stack: JavaScript, pdf.js, pdf-lib, Tesseract OCR, docx and IndexedDB in the browser, with Cloudflare Workers and Cloudflare Access.
-- **Tests on fictional documents.** Unit tests with 950 checks, and browser tests (Playwright) that replay recorded reads of 12 fictional documents, so the tests never spend anything or touch a real record.
+- **Tests on fictional documents.** Unit tests with 2,117 checks, and browser tests (Playwright) that replay recorded reads of 12 fictional documents, so the tests never spend anything or touch a real record.
