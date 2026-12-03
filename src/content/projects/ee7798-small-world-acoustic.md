@@ -23,6 +23,7 @@ threads: [signals]
 # TODO(ave): check wording of "The paper" (my summary of it, two or three sentences, not a paraphrase).
 # TODO(ave): check wording of "What my extension adds".
 # TODO(ave): check wording of the figure caption and alt text (Dec 2).
+# The figure is replotted from results/stage4_gap_sweep_FIGURE_MODEL.csv with stage4_extension's own rules, colors and range (Dec 2): no top title, panel titles "Hop count (the paper's measure)", "Expected transmissions per message" and "Shortcuts out of range", in matplotlib's default font.
 # TODO(ave): check wording of "Where it stands" (Dec 2). Figure and numbers from Ave's stage 4 run (figures/ and results/ in OneDrive EE 7798/Project/paper19_extension, FIGURE_MODEL); a rerun with QUICK = False on Dec 2 gave byte-identical CSVs.
 ---
 
