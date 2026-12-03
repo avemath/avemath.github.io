@@ -387,15 +387,30 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
     }
   }
 
-  /* Three cards in a row (with EE 4745) leave each too narrow to sit its drawing beside the words: the
-     drawing goes on top at every width. */
+  /* Three cards (with EE 4745) sit three across from 860px, so none is left alone on a row, and each is
+     then too narrow to sit its drawing beside the words: the drawing goes on top at every width. */
+  @media (min-width: 860px) {
+    .cw:has(> :nth-child(3)) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   .cw:has(> :nth-child(3)) .cw__card {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
 
   .cw:has(> :nth-child(3)) .cw__pic {
+    aspect-ratio: 16 / 9;
     border-right: 0;
     border-bottom: 1px solid var(--rule);
+  }
+
+  /* One pane shape for all three, so the words start at the same height in every card. */
+  .cw:has(> :nth-child(3)) .cw__pic :global(.cw__draw) {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
   }
 
   @media (min-width: 860px) and (max-width: 1099.98px) {
