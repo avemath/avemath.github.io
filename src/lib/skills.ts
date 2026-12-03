@@ -5,7 +5,7 @@
 // The home page Toolbox reads `toolbox` below, which picks its rows from these entries, so every
 // chip names a file that exists.
 
-export type Project = 'rampage' | 'v2v' | 'bellhop' | 'signals' | 'led' | 'landspace' | 'sites' | 'planner' | 'ee7615' | 'ee7798' | 'ee4745';
+export type Project = 'rampage' | 'v2v' | 'bellhop' | 'signals' | 'led' | 'landspace' | 'sites' | 'planner' | 'ee7615' | 'ee7798';
 export type ClientRepo = 'gracemaealterations' | 'plvinc' | 'BcofADAM' | 'ND-Site';
 export interface Use {
   project: Project;
@@ -31,7 +31,6 @@ export const projects: Record<Project, { label: string; href: string; repo?: str
   planner: { label: "Ave's Planner", href: '/work/aves-planner/', repo: 'https://github.com/avemath/aves-planner', public: false },
   ee7615: { label: 'JANUS channel access (EE 7615)', href: '/work/ee7615-janus-channel-access/', repo: 'https://github.com/avemath/ee7615-janus-sim', public: false },
   ee7798: { label: 'Small-world networks (EE 7798)', href: '/work/ee7798-small-world-acoustic/', repo: 'https://github.com/avemath/ee7798-smallworld-acoustic', public: false },
-  ee4745: { label: 'Small language model (EE 4745)', href: '/work/ee4745-small-language-model/', repo: 'https://github.com/avemath/ee4745-neural-computing', public: false },
 };
 
 export const clientRepos: Record<ClientRepo, { repo: string; label: string; href: string }> = {
@@ -59,7 +58,7 @@ export const skillMap: Record<string, { usedIn: Use[] }> = {
   'Client communication': { usedIn: [] },
   'Project management': { usedIn: [] },
   'Fundraising and outreach': { usedIn: [] },
-  Python: { usedIn: [{ project: 'ee7615', detail: 'discrete-event simulator, sim_ack.py', file: 'sim_ack.py' }, { project: 'ee7798', detail: 'routing experiments, stage4_extension.py', file: 'stage4_extension.py' }, { project: 'ee4745', detail: 'model training, train.py', file: 'code-final/train.py' }, { project: 'rampage', detail: 'UDP video client, video_direct.py', file: 'video_direct.py' }, { project: 'bellhop', detail: 'channel and BER model, utils.py', file: 'src/utils.py' }] },
+  Python: { usedIn: [{ project: 'ee7615', detail: 'discrete-event simulator, sim_ack.py', file: 'sim_ack.py' }, { project: 'ee7798', detail: 'routing experiments, stage4_extension.py', file: 'stage4_extension.py' }, { project: 'rampage', detail: 'UDP video client, video_direct.py', file: 'video_direct.py' }, { project: 'bellhop', detail: 'channel and BER model, utils.py', file: 'src/utils.py' }] },
   JavaScript: { usedIn: [{ project: 'planner', detail: 'browser storage layer, local-db.js', file: 'local-db.js' }, { project: 'landspace', detail: 'metes and bounds, metesAndBounds.js', file: 'apps/web/src/utils/metesAndBounds.js' }, { project: 'sites', detail: 'page renderer, render.js', file: 'assets/js/render.js', repo: 'ND-Site' }] },
   TypeScript: { usedIn: [{ project: 'signals', detail: 'BER simulation, comms.ts', file: 'src/lib/comms.ts' }, { project: 'sites', detail: 'contact API route, route.ts', file: 'src/app/api/contact/route.ts', repo: 'gracemaealterations' }] },
   MicroPython: { usedIn: [{ project: 'rampage', detail: 'Pico weapon control, pico_direct.py', file: 'pico_direct.py' }] },
@@ -73,7 +72,7 @@ export const skillMap: Record<string, { usedIn: Use[] }> = {
   'Tailwind CSS': { usedIn: [{ project: 'sites', detail: 'theme config, tailwind.config.ts', file: 'tailwind.config.ts', repo: 'gracemaealterations' }] },
   'Git and GitHub': { usedIn: [{ project: 'sites', detail: 'PR template, pull_request_template.md', file: '.github/pull_request_template.md', repo: 'BcofADAM' }] },
   'GitHub Actions': { usedIn: [{ project: 'landspace', detail: 'lint and checks CI, ci.yml', file: '.github/workflows/ci.yml' }, { project: 'sites', detail: 'Cloudflare deploy, deploy.yml', file: '.github/workflows/deploy.yml', repo: 'plvinc' }] },
-  Linux: { usedIn: [{ project: 'ee4745', detail: 'Slurm batch job on a Linux cluster, run.slurm', file: 'code-final/run.slurm' }] },
+  Linux: { usedIn: [] },
   Playwright: { usedIn: [{ project: 'sites', detail: 'keyboard tests, keyboard.spec.ts', file: 'tests/keyboard.spec.ts', repo: 'gracemaealterations' }] },
   Cloudflare: { usedIn: [{ project: 'sites', detail: 'Pages config, wrangler.jsonc', file: 'wrangler.jsonc', repo: 'plvinc' }] },
   Vercel: { usedIn: [{ project: 'landspace', detail: 'functions and cron, vercel.json', file: 'apps/web/vercel.json' }, { project: 'sites', detail: 'Vercel Analytics, analytics.ts', file: 'src/lib/analytics.ts', repo: 'gracemaealterations' }] },

@@ -60,7 +60,7 @@ const burst = (y0: number, amp: number, f: number) => {
 // EE 7798: a ring of twelve nodes with neighbor links and one long shortcut across.
 const ring = Array.from({ length: 12 }, (_, k) => ({ x: 300 + 120 * Math.cos((k / 12) * 2 * Math.PI - Math.PI / 2), y: 190 + 120 * Math.sin((k / 12) * 2 * Math.PI - Math.PI / 2) }));
 
-const drawn = ['v2v-bsm-ofdm', 'led-audio-spectrum', 'bellhop-sim', 'signals-playground', 'acoustic-pool-alarm', 'onr-intelligent-data-management', 'integer-internship', 'rampage', 'little-explorer-swim', 'plv-abstract-builder', 'ee7798-small-world-acoustic', 'ee4745-small-language-model', 'ee7615-janus-channel-access'];
+const drawn = ['v2v-bsm-ofdm', 'led-audio-spectrum', 'bellhop-sim', 'signals-playground', 'acoustic-pool-alarm', 'onr-intelligent-data-management', 'integer-internship', 'rampage', 'little-explorer-swim', 'plv-abstract-builder', 'ee7798-small-world-acoustic', 'ee7615-janus-channel-access'];
 ---
 
 <svg class={`art ${className}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" preserveAspectRatio={`xMidYMid ${fit}`}>
@@ -317,20 +317,6 @@ const drawn = ['v2v-bsm-ofdm', 'led-audio-spectrum', 'bellhop-sim', 'signals-pla
         {ring.map((n) => <circle cx={n.x.toFixed(1)} cy={n.y.toFixed(1)} r="5" class="art-dot" />)}
         {/* TODO(ave): check wording. */}
         <text x="24" y="40" class="art-label">ONE SHORTCUT EACH · WHAT DOES A LONG LINK COST</text>
-      </g>
-    )
-  }
-
-  {
-    // EE 4745: a row of tokens, the last one being written. Nothing here is model output.
-    slug === 'ee4745-small-language-model' && (
-      <g>
-        {[0, 1, 2].map((i) => <path d={`M 90 ${150 + i * 40} H ${510 - i * 70}`} class="art-faint" />)}
-        {Array.from({ length: 8 }, (_, k) => (
-          <rect x={90 + k * 54} y="276" width="44" height="26" rx="4" class={k === 7 ? 'art-hot' : 'art-line'} stroke-opacity={k === 7 ? 1 : 0.55} />
-        ))}
-        {/* TODO(ave): check wording. */}
-        <text x="24" y="40" class="art-label">ONE TOKEN AT A TIME · SHORT STORIES</text>
       </g>
     )
   }

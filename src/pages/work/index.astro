@@ -315,7 +315,7 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
     margin-top: 1.5rem;
   }
 
-  /* In progress this semester: one card per course project, three across on a wide screen. */
+  /* In progress this semester: one card per course project, side by side on a wide screen. */
   .cw {
     display: grid;
     gap: 1.25rem;
@@ -324,7 +324,7 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
 
   @media (min-width: 860px) {
     .cw {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

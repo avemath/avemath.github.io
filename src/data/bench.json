@@ -17,6 +17,5 @@
   "nicholas-domke": {"x": 1054, "y": 546, "w": 92, "h": 120, "tag": "Nicholas Domke", "tagAt": [1052, 700]},
   "aves-planner": {"x": 70, "y": 730, "w": 220, "h": 130, "tag": "Ave's Planner", "tagAt": [70, 878]},
   "ee7615-janus-channel-access": {"x": 340, "y": 728, "w": 232, "h": 134, "tag": "EE 7615: JANUS access", "tagAt": [344, 878]},
-  "ee7798-small-world-acoustic": {"x": 620, "y": 728, "w": 200, "h": 132, "tag": "EE 7798: small worlds", "tagAt": [624, 878]},
-  "ee4745-small-language-model": {"x": 870, "y": 728, "w": 248, "h": 132, "tag": "EE 4745: story model", "tagAt": [878, 878]}
+  "ee7798-small-world-acoustic": {"x": 620, "y": 728, "w": 200, "h": 132, "tag": "EE 7798: small worlds", "tagAt": [624, 878]}
 }

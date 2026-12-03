@@ -31,7 +31,6 @@ import Laptop from './bench/Laptop.astro';
 import Planner from './bench/Planner.astro';
 import JanusSim from './bench/JanusSim.astro';
 import SmallWorld from './bench/SmallWorld.astro';
-import StoryModel from './bench/StoryModel.astro';
 
 interface Props {
   projects: Project[];
@@ -54,7 +53,6 @@ const DRAW: Record<string, any> = {
   'aves-planner': Planner,
   'ee7615-janus-channel-access': JanusSim,
   'ee7798-small-world-acoustic': SmallWorld,
-  'ee4745-small-language-model': StoryModel,
 };
 // The bench drawing's size: a 1200 wide mat, 900 tall since the fourth row (Dec 1).
 const BW = 1200;
