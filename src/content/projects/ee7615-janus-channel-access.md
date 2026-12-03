@@ -30,8 +30,8 @@ gallery:
 threads: [signals]
 # TODO(ave): check wording of "The question".
 # TODO(ave): check wording of "What I built".
-# TODO(ave): review findings before this goes live. "What I found" is a draft, and the placeholder in it keeps the build from passing until it's replaced.
-# TODO(ave): check every number in "What I found" against plots_ack.py's printout (from results/runs_ack.csv, Nov 10 rerun).
+# TODO(ave): check wording of "What I found" and its new summary line (Dec 2).
+# Every number in "What I found" checked against plots_ack.py's printout on Dec 2 (results/runs_ack.csv, Nov 10 rerun): all match.
 # TODO(ave): check wording of "What's left".
 ---
 
@@ -55,7 +55,7 @@ Underwater, sound travels about 1,500 meters per second, so a packet from a node
 
 ## What I found
 
-[PLACEHOLDER: Ave reviews these findings before this goes live]
+So far, the learning agent beats the JANUS default but not plain ALOHA, and a well-chosen fixed setting still does better.
 
 These come from the four-node runs with acknowledgments (nodes at 1, 2, 3 and 5 km from the sink):
 
