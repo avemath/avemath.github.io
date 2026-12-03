@@ -14,6 +14,7 @@ import PoolSketch from "./PoolSketch.astro";
 import Planner from "./Planner.astro";
 import JanusSim from "./JanusSim.astro";
 import SmallWorld from "./SmallWorld.astro";
+import StoryModel from "./StoryModel.astro";
 
 export const DRAW: Record<string, any> = {
   rampage: Rampage,
@@ -30,4 +31,5 @@ export const DRAW: Record<string, any> = {
   "aves-planner": Planner,
   "ee7615-janus-channel-access": JanusSim,
   "ee7798-small-world-acoustic": SmallWorld,
+  "ee4745-small-language-model": StoryModel,
 };

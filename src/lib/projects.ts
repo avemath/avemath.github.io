@@ -54,7 +54,7 @@ export type WorkSection = 'engineering' | 'coursework' | 'research' | 'websites'
 export const workSections: { id: WorkSection; label: string; intro: string }[] = [
   { id: 'engineering', label: 'Engineering', intro: 'Hardware, radio and software I built, most with something you can run in the browser.' },
   // TODO(ave): check wording.
-  { id: 'coursework', label: 'In progress this semester', intro: "Two course projects I'm working on now. Their code stays private; the figures and results are my own." },
+  { id: 'coursework', label: 'In progress this semester', intro: "Three course projects I'm working on now. Their code stays private; the figures and results are my own." },
   { id: 'research', label: 'Research', intro: 'The research side: sponsored work, described in public wording only, and one question of my own.' },
   // TODO(ave): check wording (Dec 3: was "Websites and client tools", and the intro now names the planner).
   { id: 'websites', label: 'Websites and tools', intro: "Sites I built for small businesses, a nonprofit and a student's portfolio, each still live, tools I built for two small businesses, and the planner I built for myself." },

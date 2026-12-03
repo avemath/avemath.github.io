@@ -387,6 +387,17 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
     }
   }
 
+  /* Three cards in a row (with EE 4745) leave each too narrow to sit its drawing beside the words: the
+     drawing goes on top at every width. */
+  .cw:has(> :nth-child(3)) .cw__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cw:has(> :nth-child(3)) .cw__pic {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
   @media (min-width: 860px) and (max-width: 1099.98px) {
     .cw__card {
       grid-template-columns: minmax(0, 1fr);
