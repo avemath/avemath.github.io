@@ -13,6 +13,10 @@ const projects = defineCollection({
       title: z.string(),
       // Short name for cards and the command palette.
       short: z.string().optional(),
+      // The longer description under the short name: on the case study, the /work/ cards and the bench detail.
+      subtitle: z.string().max(90).optional(),
+  // Show the project's /work/ bench drawing beside the title instead of its line art (Dec 3).
+  heroBench: z.boolean().optional(),
       type: z.enum(projectTypes),
       tags: z.array(z.enum(projectTypes)).default([]),
       featured: z.boolean().default(false),

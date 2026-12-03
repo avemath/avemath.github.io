@@ -1,0 +1,25 @@
+---
+// A project's bench drawing on its own, framed to its spot on the bench: the course cards on /work/
+// use it as their picture, and a case study can show it beside its title. Decorative (the page names
+// the project). Its drawing styles are the bench's own, from src/styles/bench.css.
+import '@/styles/bench.css';
+import { DRAW } from './bench/draw';
+import type { BenchSpot } from '@/lib/bench';
+
+interface Props {
+  slug: string;
+  spot: BenchSpot;
+  class?: string;
+}
+const { slug, spot, class: className } = Astro.props;
+const Draw = DRAW[slug];
+const pad = 14;
+---
+
+{
+  Draw && (
+    <svg class:list={['bench', className]} viewBox={`${spot.x - pad} ${spot.y - pad} ${spot.w + 2 * pad} ${spot.h + 2 * pad}`} aria-hidden="true" focusable="false">
+      <Draw spot={spot} perch={false} />
+    </svg>
+  )
+}

@@ -1,5 +1,5 @@
 {
-  "_about": "Where each project sits on the /work/ workbench (a 1200 by 900 drawing; the fourth row, from y 728, holds the planner and this semester's course projects): x and y place the object's top left corner, w and h are its size, tag is the small mono label always shown under it and tagAt is where that label starts. A project with no entry here still shows in the thread map and the index; the build prints a warning for it.",
+  "_about": "Where each project sits on the /work/ workbench (a 1200 by 920 drawing; the fourth row, from y 728, holds the planner and, on a tray, this semester's course projects, whose x and tag position src/lib/bench.ts sets so they spread evenly across the tray): x and y place the object's top left corner, w and h are its size, tag is the small mono label always shown under it and tagAt is where that label starts. A project with no entry here still shows in the thread map and the index; the build prints a warning for it.",
   "rampage": {"x": 80, "y": 80, "w": 250, "h": 222, "tag": "RAMpage, 30 lb combat robot", "tagAt": [72, 320]},
   "led-audio-spectrum": {"x": 352, "y": 70, "w": 200, "h": 200, "tag": "LED spectrum, 16 by 16", "tagAt": [352, 290]},
   "signals-playground": {"x": 592, "y": 84, "w": 240, "h": 160, "tag": "Signals playground", "tagAt": [592, 264]},
@@ -16,6 +16,6 @@
   "because-of-adam": {"x": 960, "y": 538, "w": 92, "h": 120, "tag": "Because of ADAM", "tagAt": [952, 684]},
   "nicholas-domke": {"x": 1054, "y": 546, "w": 92, "h": 120, "tag": "Nicholas Domke", "tagAt": [1052, 700]},
   "aves-planner": {"x": 70, "y": 730, "w": 220, "h": 130, "tag": "Ave's Planner", "tagAt": [70, 878]},
-  "ee7615-janus-channel-access": {"x": 340, "y": 728, "w": 232, "h": 134, "tag": "EE 7615: JANUS access", "tagAt": [344, 878]},
-  "ee7798-small-world-acoustic": {"x": 620, "y": 728, "w": 200, "h": 132, "tag": "EE 7798: small worlds", "tagAt": [624, 878]}
+  "ee7615-janus-channel-access": {"x": 340, "y": 728, "w": 232, "h": 134, "tag": "JANUS channel access", "tagAt": [344, 878]},
+  "ee7798-small-world-acoustic": {"x": 620, "y": 728, "w": 200, "h": 132, "tag": "Small-world networks underwater", "tagAt": [624, 878]}
 }

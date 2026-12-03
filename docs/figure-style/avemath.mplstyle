@@ -1,0 +1,73 @@
+# avemath.mplstyle: figures that match avemath.github.io (light theme).
+# Colors are the site's tokens (src/styles/tokens.css): the sheet #F8FAF6 behind the plot,
+# ink #1C2823 for text, muted #586660 for tick labels, rule #CBD6CE for gridlines.
+# Sizes are set so tick labels stay about 11 px or more when the figure is shown 360 px wide.
+
+## Font: Hanken Grotesk if it's installed, else DejaVu Sans (ships with matplotlib).
+font.family:        sans-serif
+font.sans-serif:    Hanken Grotesk, DejaVu Sans
+font.size:          14
+axes.titlesize:     15
+axes.titleweight:   semibold
+axes.titlelocation: left
+axes.titlepad:      10
+axes.labelsize:     14
+axes.labelpad:      6
+xtick.labelsize:    13
+ytick.labelsize:    13
+legend.fontsize:    12.5
+figure.titlesize:   16
+
+## Size and export: 6 by 3.8 inches, saved at 200 dpi (2x), so 1200 px wide.
+figure.figsize:     6.0, 3.8
+figure.dpi:         100
+savefig.dpi:        200
+savefig.bbox:       tight
+savefig.pad_inches: 0.12
+figure.constrained_layout.use: True
+
+## Colors
+figure.facecolor:   F8FAF6
+axes.facecolor:     F8FAF6
+savefig.facecolor:  F8FAF6
+text.color:         1C2823
+axes.labelcolor:    1C2823
+axes.edgecolor:     7E8C84
+xtick.color:        7E8C84
+ytick.color:        7E8C84
+xtick.labelcolor:   586660
+ytick.labelcolor:   586660
+
+## Categorical palette: the site's green, then navy, orange and orchid.
+## Each has 3.7:1 or more contrast on F8FAF6, and every pair stays apart under simulated
+## protanopia, deuteranopia and tritanopia (docs/figure-style/PALETTE.md).
+axes.prop_cycle:    cycler('color', ['2E7D5B', '22336E', 'C9641A', 'A95BBE'])
+
+## Lines and markers
+lines.linewidth:    2.2
+lines.markersize:   6
+patch.linewidth:    0
+errorbar.capsize:   3
+
+## Frame: no top or right spines, light gridlines behind the data.
+axes.spines.top:    False
+axes.spines.right:  False
+axes.linewidth:     1
+axes.grid:          True
+axes.axisbelow:     True
+grid.color:         CBD6CE
+grid.linewidth:     0.8
+grid.alpha:         1
+xtick.major.size:   4
+ytick.major.size:   4
+xtick.major.width:  1
+ytick.major.width:  1
+
+## Legend: no box, so it reads as labels.
+legend.frameon:     False
+legend.handlelength: 2.2
+legend.borderaxespad: 0.3
+
+## Keep text as text in PDF and SVG exports.
+pdf.fonttype:       42
+svg.fonttype:       none

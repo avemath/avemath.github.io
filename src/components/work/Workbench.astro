@@ -11,52 +11,26 @@ import Terms from '@/components/Terms.astro';
 // but still appears in the thread map and the index.
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { benchSpot, type BenchSpot } from '@/lib/bench';
+import { benchLayout, type BenchSpot } from '@/lib/bench';
 import { type Project, typeLabels, statusLine, projectHref, offers } from '@/lib/projects';
 import { projectWhen, displayUrl } from '@/lib/format';
+import '@/styles/bench.css';
 import BenchItem from './bench/BenchItem.astro';
-import Rampage from './bench/Rampage.astro';
-import LedSpectrum from './bench/LedSpectrum.astro';
-import SignalsScope from './bench/SignalsScope.astro';
-import V2v from './bench/V2v.astro';
-import BellhopPrint from './bench/BellhopPrint.astro';
-import IntegerTank from './bench/IntegerTank.astro';
-import OnrFolder from './bench/OnrFolder.astro';
-import LandspaceMap from './bench/LandspaceMap.astro';
-import AbstractStack from './bench/AbstractStack.astro';
-import SwimClipboard from './bench/SwimClipboard.astro';
-import PoolSketch from './bench/PoolSketch.astro';
-import SitePrint from './bench/SitePrint.astro';
 import Laptop from './bench/Laptop.astro';
-import Planner from './bench/Planner.astro';
-import JanusSim from './bench/JanusSim.astro';
-import SmallWorld from './bench/SmallWorld.astro';
+import SitePrint from './bench/SitePrint.astro';
+import { DRAW } from './bench/draw';
 
 interface Props {
   projects: Project[];
 }
 const { projects } = Astro.props;
 
-// Each project's drawing on the bench.
-const DRAW: Record<string, any> = {
-  rampage: Rampage,
-  'led-audio-spectrum': LedSpectrum,
-  'signals-playground': SignalsScope,
-  'v2v-bsm-ofdm': V2v,
-  'bellhop-sim': BellhopPrint,
-  'integer-internship': IntegerTank,
-  'onr-intelligent-data-management': OnrFolder,
-  landspace: LandspaceMap,
-  'plv-abstract-builder': AbstractStack,
-  'little-explorer-swim': SwimClipboard,
-  'acoustic-pool-alarm': PoolSketch,
-  'aves-planner': Planner,
-  'ee7615-janus-channel-access': JanusSim,
-  'ee7798-small-world-acoustic': SmallWorld,
-};
-// The bench drawing's size: a 1200 wide mat, 900 tall since the fourth row (Dec 1).
+// The bench drawing's size: a 1200 wide mat, 920 tall since the fourth row (Dec 1) and its tray (Dec 3).
 const BW = 1200;
-const BH = 900;
+const BH = 920;
+// Spots from src/data/bench.json, with this semester's course projects spread across their tray.
+const { spots, tray } = benchLayout(projects);
+const benchSpot = (slug: string): BenchSpot | undefined => spots[slug];
 // The client sites: prints by the laptop, with a little tilt each.
 const PRINTS: Record<string, { name: string; tilt: number }> = {
   'grace-mae-alterations': { name: 'Grace Mae', tilt: -6 },
@@ -98,6 +72,21 @@ const order = [...placed].sort((a, b) => {
         {Array.from({ length: Math.floor((BH - 62) / 30) + 1 }, (_, k) => 46 + k * 30).map((y) => <line class:list={[(y - 46) % 150 === 0 ? 'g2' : 'g1']} x1="16" y1={y} x2="1184" y2={y} />)}
         {Array.from({ length: 38 }, (_, k) => 46 + k * 30).map((x, k) => <line class="tick" x1={x} y1="16" x2={x} y2={k % 5 === 0 ? 32 : 25} />)}
       </g>
+      {
+        tray && (
+          <g class="tray" aria-hidden="true">
+            <rect class="tray__shadow" x={tray.x + 4} y={tray.y + 5} width={tray.w} height={tray.h} rx="14" />
+            <rect class="tray__body" x={tray.x} y={tray.y} width={tray.w} height={tray.h} rx="14" />
+            <rect class="tray__floor" x={tray.x + 10} y={tray.y + 10} width={tray.w - 20} height={tray.h - 20} rx="8" />
+            {/* The label sits on the rim where the row above leaves a gap in its tags (x 700 to 860). */}
+            <g transform={`rotate(-1.5 ${tray.x + 452} ${tray.y})`}>
+              <rect class="ln manila" x={tray.x + 378} y={tray.y - 11} width="148" height="28" rx="2" />
+              {/* TODO(ave): check wording (Dec 3). */}
+              <text class="hw" x={tray.x + 394} y={tray.y + 8}>this semester</text>
+            </g>
+          </g>
+        )
+      }
       {screens.length > 0 && <Laptop screens={screens} first={screens.find((x) => x.slug === 'grace-mae-alterations')?.slug ?? screens[0].slug} />}
       {
         order.map((p) => {
@@ -140,6 +129,7 @@ const order = [...placed].sort((a, b) => {
               <h2 class="bd__title" id={`bd-${p.id}`}>
                 {d.title}
               </h2>
+              {d.subtitle && <p class="bd__sub">{d.subtitle}</p>}
               <p class="bd__meta">
                 <span>{kindOf(p)}</span>
                 <span>{when(p)}</span>
@@ -182,338 +172,6 @@ const order = [...placed].sort((a, b) => {
   import { mountWorkbench } from '../../scripts/workbench';
   mountWorkbench();
 </script>
-
-<style is:global>
-  /* The bench drawing and its objects: global so the same drawings read the same inside the
-     detail panel and the thread map, and kept under .bench so the short class names stay put. */
-  /* ---- The bench drawing ---- */
-  .bench .mat {
-    fill: var(--bench-mat);
-  }
-
-  .bench .g1 {
-    stroke: var(--bench-grid);
-    stroke-width: 1;
-  }
-
-  .bench .g2,
-  .bench .tick {
-    stroke: var(--bench-grid2);
-    stroke-width: 1.5;
-  }
-
-  .bench .ln {
-    fill: var(--bench-obj);
-    stroke: var(--ink);
-    stroke-width: 2;
-    transition: stroke 0.2s;
-  }
-
-  .bench .ln2 {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 1.5;
-    opacity: 0.7;
-  }
-
-  .bench .ink {
-    fill: var(--ink);
-  }
-
-  .bench .ink-line {
-    stroke: var(--ink);
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-
-  .bench .screen {
-    fill: var(--screen);
-  }
-
-  /* The client prints: the About prints' paper, a finer outline, a soft shadow under. */
-  .bench .ln.print {
-    fill: var(--photo);
-    stroke-width: 1.25;
-  }
-
-  .bench .print-shadow {
-    fill: var(--print-shade);
-    opacity: 0.14;
-  }
-
-  /* The site screenshots on the bench (the laptop, the prints) dim in dark mode like every other screenshot. */
-  .bench image {
-    filter: var(--plot-dim);
-  }
-
-  /* Black on the dark mat needs more weight to read as a shadow. */
-  [data-theme='dark'] .bench .print-shadow {
-    opacity: 0.45;
-  }
-
-  .bench .ln.screen {
-    fill: var(--screen);
-  }
-
-  .bench .water {
-    fill: var(--bench-water);
-  }
-
-  .bench .pool {
-    stroke: var(--teal);
-    stroke-width: 1.5;
-  }
-
-  .bench .manila,
-  .bench .ln.manila {
-    fill: var(--bench-manila);
-  }
-
-  .bench .tape {
-    fill: var(--bench-manila);
-    opacity: 0.8;
-  }
-
-  .bench .board {
-    fill: #b88a55;
-    stroke: var(--ink);
-    stroke-width: 2;
-  }
-
-  .bench .hw {
-    font-family: var(--font-hand);
-    font-size: 15px;
-    fill: var(--rose-ink);
-  }
-
-  .bench .hw--sm {
-    font-size: 13px;
-  }
-
-  .bench .mono-ink {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    fill: var(--ink);
-  }
-
-  .bench .print-name {
-    font-family: var(--font-hand);
-    font-size: 12px;
-    fill: var(--photo-ink);
-  }
-
-  .bench .rp-ram {
-    font-family: var(--font-display);
-    font-size: 46px;
-    font-weight: 700;
-    fill: var(--rose);
-  }
-
-  .bench .rp-page {
-    font-family: var(--font-display);
-    font-size: 34px;
-    font-style: italic;
-    fill: var(--rose);
-  }
-
-  /* LEDs: the site's screen colors, off a step lighter than the panel. */
-  .bench .led-off {
-    fill: color-mix(in srgb, var(--screen) 88%, #ffffff);
-  }
-
-  .bench .led-t {
-    fill: var(--screen-teal, #7ccac3);
-  }
-
-  .bench .led-l {
-    fill: var(--screen-accent);
-  }
-
-  .bench .led-r {
-    fill: var(--screen-hot);
-  }
-
-  .bench .led-pk {
-    fill: var(--screen-ink);
-  }
-
-  .bench .scope-grid {
-    stroke: var(--screen-line);
-    stroke-width: 1;
-  }
-
-  .bench .chip {
-    fill: color-mix(in srgb, var(--screen) 70%, var(--screen-accent));
-  }
-
-  .bench .chip.is-on {
-    fill: color-mix(in srgb, var(--screen-accent) 70%, var(--screen));
-  }
-
-  .bench .chip.is-now {
-    fill: var(--screen-accent);
-  }
-
-  .bench .car {
-    stroke: var(--ink);
-    stroke-width: 2;
-  }
-
-  .bench .car--a {
-    fill: #d95319;
-  }
-
-  .bench .car--b {
-    fill: #0072bd;
-  }
-
-  .bench .arc {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2.5;
-    stroke-dasharray: 4 6;
-  }
-
-  .bench .ray {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.3;
-    opacity: 0.85;
-  }
-
-  .bench .ssp {
-    fill: none;
-    stroke: var(--gold);
-    stroke-width: 2.5;
-  }
-
-  .bench .ripple {
-    fill: none;
-    stroke: var(--teal);
-    stroke-width: 1.5;
-    opacity: 0;
-  }
-
-  .bench .net-link {
-    stroke: var(--ink);
-    stroke-width: 1;
-    opacity: 0.5;
-  }
-
-  .bench .net-node {
-    fill: var(--accent);
-  }
-
-  .bench .net-pk,
-  .bench .listener {
-    fill: var(--rose);
-  }
-
-  .bench .contour {
-    fill: none;
-    stroke: var(--bench-grid2);
-    stroke-width: 1.2;
-  }
-
-  .bench .parcel {
-    fill: rgb(232 196 60 / 0.25);
-    stroke: #d9a920;
-    stroke-width: 2.5;
-  }
-
-  .bench .tick.is-on,
-  .bench .tick {
-    fill: none;
-  }
-
-  .bench path.tick {
-    stroke: var(--accent);
-    stroke-width: 2.5;
-    opacity: 0;
-  }
-
-  .bench path.tick.is-on {
-    opacity: 1;
-  }
-
-  .bench .laptop__screen {
-    display: none;
-  }
-
-  .bench .laptop__screen.is-on {
-    display: inline;
-  }
-
-  /* ---- The objects as buttons ---- */
-  .bench .obj {
-    cursor: pointer;
-    outline: none;
-    transition:
-      transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1),
-      filter 0.25s;
-  }
-
-  .bench .obj__hit {
-    fill: transparent;
-  }
-
-  .bench .obj__tag {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    fill: var(--muted);
-  }
-
-  .bench .obj__ring {
-    fill: none;
-    stroke: none;
-    stroke-width: 2.5;
-    stroke-dasharray: 6 5;
-  }
-
-  /* Hover or focus: it lifts, with a soft shadow, and its lines turn green. */
-  .bench .obj:hover,
-  .bench .obj:focus-visible {
-    transform: translateY(-4px);
-    filter: drop-shadow(0 8px 10px rgb(10 30 20 / 0.28));
-  }
-
-  .bench .obj:hover .ln,
-  .bench .obj:focus-visible .ln,
-  .bench .obj.is-sel .ln {
-    stroke: var(--accent);
-  }
-
-  .bench .obj:hover .obj__tag,
-  .bench .obj:focus-visible .obj__tag,
-  .bench .obj.is-sel .obj__tag {
-    fill: var(--accent-ink);
-  }
-
-  .bench .obj:focus-visible .obj__ring {
-    stroke: var(--focus);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bench .obj {
-      transition: none;
-    }
-
-    .bench .obj:hover,
-    .bench .obj:focus-visible {
-      transform: none;
-    }
-  }
-
-  html[data-motion='reduce'] .bench .obj {
-    transition: none;
-  }
-
-  html[data-motion='reduce'] .bench .obj:hover,
-  html[data-motion='reduce'] .bench .obj:focus-visible {
-    transform: none;
-  }
-
-</style>
 
 <style>
   /* The bench and its detail lay themselves out by their own width (a container). */
@@ -629,6 +287,14 @@ const order = [...placed].sort((a, b) => {
     font-weight: 500;
     line-height: 1.05;
     text-wrap: balance;
+  }
+
+  .bd__sub {
+    margin-top: 0.4rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-18);
+    font-style: italic;
+    color: var(--text-soft);
   }
 
   .bd__meta {

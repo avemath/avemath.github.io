@@ -56,13 +56,16 @@ export const workSections: { id: WorkSection; label: string; intro: string }[] =
   // TODO(ave): check wording.
   { id: 'coursework', label: 'In progress this semester', intro: "Two course projects I'm working on now. Their code stays private; the figures and results are my own." },
   { id: 'research', label: 'Research', intro: 'The research side: sponsored work, described in public wording only, and one question of my own.' },
-  // TODO(ave): check wording.
-  { id: 'websites', label: 'Websites and client tools', intro: "Sites I built for small businesses, a nonprofit and a student's portfolio, each still live, and tools I built for two small businesses." },
+  // TODO(ave): check wording (Dec 3: was "Websites and client tools", and the intro now names the planner).
+  { id: 'websites', label: 'Websites and tools', intro: "Sites I built for small businesses, a nonprofit and a student's portfolio, each still live, tools I built for two small businesses, and the planner I built for myself." },
 ];
-// Tools built for a client's business are filed with the websites, not with engineering.
-const clientTools = new Set(['little-explorer-swim', 'plv-abstract-builder']);
+// Tools are filed with the websites, not with engineering: the two built for a client's business, and the
+// planner, a personal tool (Dec 3).
+const tools = new Set(['little-explorer-swim', 'plv-abstract-builder', 'aves-planner']);
+/** Tools built for my own use rather than a client's, labeled "Personal tool" where tools are listed. */
+export const personalTools = new Set(['aves-planner']);
 export const workSection = (p: Project): WorkSection =>
-  isWebsite(p) || clientTools.has(p.id) ? 'websites' : isCurrentCourse(p) ? 'coursework' : p.data.type === 'research' ? 'research' : 'engineering';
+  isWebsite(p) || tools.has(p.id) ? 'websites' : isCurrentCourse(p) ? 'coursework' : p.data.type === 'research' ? 'research' : 'engineering';
 
 /** Every project in /work/ order: engineering, this semester's course projects, research, then websites. */
 export async function getWorkOrder() {

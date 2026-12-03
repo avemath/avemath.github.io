@@ -1,13 +1,15 @@
 ---
 // /work/: the workbench (every project as an object on my bench, chosen to see its detail), the
 // thread map ("How it connects"), the client sites' showcase rows and tools, and "Every project",
-// a compact index grouped as Engineering, Research, and Websites and client tools, closed to start. The
+// a compact index grouped as Engineering, Research, and Websites and tools, closed to start. The
 // groups keep the ids #engineering, #research and #websites: a link to one opens the index and lands there.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ToolPanel from '@/components/ToolPanel.astro';
 import WebsitesShowcase from '@/components/WebsitesShowcase.astro';
 import Workbench from '@/components/work/Workbench.astro';
 import ThreadMap from '@/components/work/ThreadMap.astro';
+import BenchThumb from '@/components/work/BenchThumb.astro';
+import { benchSpot } from '@/lib/bench';
 import { getWorkOrder, workSection, workSections, typeLabels, statusLabels, statusLine, dueLabel, projectHref } from '@/lib/projects';
 import { projectWhen } from '@/lib/format';
 
@@ -85,18 +87,26 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
           </div>
           <ul class="cw">
             {courses.map((p) => (
-              <li class="cw__card paper">
-                <p class="cw__meta">
-                  <span class="chip">{p.data.course}</span>
-                  <span class="chip"><span class="status-dot" aria-hidden="true" />{statusLabels[p.data.status]}</span>
-                  {dueLabel(p) && <span class="chip chip--due">{dueLabel(p)}</span>}
-                </p>
-                <h3 class="cw__title"><a class="link" href={projectHref(p)}>{p.data.title}</a></h3>
-                <p class="cw__line">{p.data.cardLine ?? p.data.summary}</p>
-                <p class="cw__foot">
-                  <a class="link" href={projectHref(p)} aria-label={`Case study: ${p.data.title}`}>Case study</a>
-                  {p.data.codeNote && <span class="cw__code">{p.data.codeNote}</span>}
-                </p>
+              <li class="cw__card">
+                {benchSpot(p.id) && (
+                  <a class="cw__pic" href={projectHref(p)} tabindex="-1" aria-hidden="true">
+                    <BenchThumb slug={p.id} spot={benchSpot(p.id)!} class="cw__draw" />
+                  </a>
+                )}
+                <div class="cw__body">
+                  <p class="cw__meta">
+                    <span class="chip">{p.data.course}</span>
+                    <span class="chip"><span class="status-dot" aria-hidden="true" />{statusLabels[p.data.status]}</span>
+                    {dueLabel(p) && <span class="chip chip--due">{dueLabel(p)}</span>}
+                  </p>
+                  <h3 class="cw__title"><a class="link" href={projectHref(p)}>{p.data.title}</a></h3>
+                  {/* TODO(ave): check wording (Dec 3: the card shows the subtitle, the same line as the case study). */}
+                  <p class="cw__line">{p.data.subtitle ?? p.data.cardLine ?? p.data.summary}</p>
+                  <p class="cw__foot">
+                    <a class="link" href={projectHref(p)} aria-label={`Case study: ${p.data.title}`}>Case study</a>
+                    {p.data.codeNote && <span class="cw__code">{p.data.codeNote}</span>}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
@@ -115,7 +125,8 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
       {
         tools.length > 0 && (
           <>
-            <h3 class="work-sites__tools">Client tools</h3>
+            {/* TODO(ave): check wording (Dec 3: was "Client tools"; the planner, a personal tool, is here now). */}
+            <h3 class="work-sites__tools">Tools</h3>
             <div class="tools">
               {tools.map((p, k) => (
                 <ToolPanel project={p} fig={webRows.length + 1 + k} flip={k % 2 === 1} />
@@ -315,7 +326,9 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
     margin-top: 1.5rem;
   }
 
-  /* In progress this semester: one card per course project, side by side on a wide screen. */
+  /* In progress this semester: one card per course project, side by side on a wide screen. Each is a
+     compact plate like the tools' (Dec 3): its bench drawing on the bench's mat on the left, the words on
+     the right, inside one 1px border. Narrow cards put the drawing on top. */
   .cw {
     display: grid;
     gap: 1.25rem;
@@ -324,16 +337,65 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
 
   @media (min-width: 860px) {
     .cw {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     }
   }
 
   .cw__card {
+    display: grid;
+    min-width: 0;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  .cw__card:hover,
+  .cw__card:focus-within {
+    border-color: var(--line-strong);
+  }
+
+  .cw__pic {
+    display: grid;
+    place-items: center;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bench-mat);
+  }
+
+  .cw__pic :global(.cw__draw) {
+    display: block;
+    width: 100%;
+    max-width: 17rem;
+    height: auto;
+  }
+
+  .cw__body {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     min-width: 0;
     padding: 1.25rem;
+  }
+
+  @media (min-width: 560px) {
+    .cw__card {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .cw__pic {
+      border-bottom: 0;
+      border-right: 1px solid var(--rule);
+    }
+  }
+
+  @media (min-width: 860px) and (max-width: 1099.98px) {
+    .cw__card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cw__pic {
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
   }
 
   .cw__meta {
@@ -387,7 +449,7 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
     font-size: var(--fs-18);
   }
 
-  /* The client tools: large panels at the scale of the website displays above them. */
+  /* The tools: large panels at the scale of the website displays above them. */
   .tools {
     display: grid;
     gap: clamp(2.5rem, 5vw, 4rem);

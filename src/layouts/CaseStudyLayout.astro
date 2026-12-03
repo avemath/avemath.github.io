@@ -4,6 +4,8 @@ import { Image, getImage } from 'astro:assets';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import ProjectArt from '@/components/ProjectArt.astro';
+import BenchThumb from '@/components/work/BenchThumb.astro';
+import { benchSpot } from '@/lib/bench';
 import Icon from '@/components/Icon.astro';
 import { type Project, typeLabels, statusLabels, dueLabel, projectHref, workSection, workSections } from '@/lib/projects';
 import { formatRange } from '@/lib/format';
@@ -107,6 +109,7 @@ const jsonLd = [
         </div>
 
         <h1 class="case__title">{d.title}</h1>
+        {d.subtitle && <p class="case__subtitle">{d.subtitle}</p>}
         <p class="case__summary">{d.summary}</p>
         </div>
 
@@ -125,6 +128,10 @@ const jsonLd = [
                 loading="eager"
                 fetchpriority="high"
               />
+            </div>
+          ) : d.heroBench && benchSpot(project.id) ? (
+            <div class="case__sig case__sig--bench no-print" aria-hidden="true">
+              <BenchThumb slug={project.id} spot={benchSpot(project.id)!} class="case__bench" />
             </div>
           ) : (
             <div class="case__sig no-print" aria-hidden="true">
@@ -429,6 +436,17 @@ const jsonLd = [
     letter-spacing: -0.035em;
   }
 
+  /* The longer description under a short name, in the display face. */
+  .case__subtitle {
+    margin-top: 0.75rem;
+    max-width: 36rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-style: italic;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
   .case__summary {
     margin-top: 1.25rem;
     max-width: 44rem;
@@ -614,6 +632,181 @@ const jsonLd = [
     color: var(--text-soft);
   }
 
+  /* Charts and screenshots placed in the text (written as <figure class="case__fig case__fig--plot"> or
+     --shot in the Markdown, Dec 3): numbered like the gallery, "Fig. N." in Bodoni italic, each one a link
+     to its full-size copy (src/scripts/case-figures.ts). A chart is drawn in the site style at a size meant
+     to be read at about 46rem, so it stops there instead of growing to the full column. */
+  .case__prose {
+    counter-reset: fig;
+  }
+
+  .case__prose :global(:is(.case__fig--plot, .case__fig--shot)) {
+    counter-increment: fig;
+  }
+
+  .case__prose :global(.case__fig--plot) {
+    max-width: 46rem;
+  }
+
+  .case__prose :global(:is(.case__fig--plot, .case__fig--shot) figcaption::before) {
+    content: 'Fig. ' counter(fig) '. ';
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-15);
+    color: var(--text);
+  }
+
+  :global([data-theme='dark']) .case__prose :global(:is(.case__fig--plot, .case__fig--shot) figcaption::before) {
+    color: var(--accent-ink);
+  }
+
+  /* Each chart comes as a light copy and a dark copy ("-dark" in its file name); only the one for the
+     current theme shows, and the hidden one never loads (Markdown images load lazily). A chart with no dark
+     copy shows as it is in both themes. */
+  .case__prose :global(.case__fig--plot :is(img[src*='-dark'], .fig-zoom:has(> img[src*='-dark']))) {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .case__prose :global(.case__fig--plot :is(img[src*='-dark'], .fig-zoom:has(> img[src*='-dark']))) {
+    display: block;
+  }
+
+  :global([data-theme='dark']) .case__prose :global(.case__fig--plot:has(img[src*='-dark']) :is(img:not([src*='-dark']), .fig-zoom:has(> img:not([src*='-dark'])))) {
+    display: none;
+  }
+
+  /* A split figure: the three panels side by side on a wide screen, and each panel on its own, stacked,
+     on a narrower one, so every label stays readable at 390. */
+  .case__prose :global(.case__fig--split) {
+    max-width: 68.75rem;
+  }
+
+  @media (min-width: 760px) {
+    .case__prose :global(.case__fig--split :is(img[src*='-panel-'], .fig-zoom:has(> img[src*='-panel-']))) {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 759.98px) {
+    .case__prose :global(.case__fig--split :is(img:not([src*='-panel-']), .fig-zoom:has(> img:not([src*='-panel-'])))) {
+      display: none !important;
+    }
+
+    .case__prose :global(.case__fig--split :is(img, .fig-zoom) + :is(img, .fig-zoom)) {
+      margin-top: 0.75rem;
+    }
+  }
+
+  .case__prose :global(.case__fig--plot img) {
+    border: 1px solid var(--line);
+  }
+
+  .case__prose :global(.fig-zoom) {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .case__prose :global(.fig-zoom:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* A clip in the text: a muted loop with its own Play and Pause button, its caption and a text
+     description under it. Shown no wider than it was made. */
+  .case__prose :global(.case__fig--clip) {
+    max-width: 54rem;
+  }
+
+  .case__prose :global(.clip) {
+    position: relative;
+    border: 1px solid var(--line);
+    background: var(--plot-paper);
+  }
+
+  .case__prose :global(.clip video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: var(--plot-dim);
+  }
+
+  .case__prose :global(.clip__btn) {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    min-width: 5.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: var(--fs-15);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .case__prose :global(.clip__btn::before) {
+    content: '\25B6\FE0E';
+    margin-right: 0.45rem;
+    font-size: 0.8em;
+  }
+
+  .case__prose :global(.clip__btn[data-state='playing']::before) {
+    content: '\275A\275A';
+    letter-spacing: -0.2em;
+  }
+
+  .case__prose :global(.clip__btn:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .case__prose :global(.clip__text) {
+    margin-top: 0.5rem;
+    font-size: var(--fs-15);
+    color: var(--text-soft);
+  }
+
+  .case__prose :global(.clip__text summary) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .case__prose :global(.clip__text summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  .case__prose :global(.clip__text summary::before) {
+    content: '+';
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    line-height: 1;
+  }
+
+  .case__prose :global(.clip__text[open] summary::before) {
+    content: '\00d7';
+  }
+
+  .case__prose :global(.clip__text summary:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .case__prose :global(.clip__text p) {
+    margin: 0.25rem 0 0;
+  }
+
   /* The gallery spans the contents rail and the reading column (62rem), from the container's edge. */
   .case__gallery-wrap {
     padding-bottom: clamp(3rem, 6vw, 5rem);
@@ -709,6 +902,21 @@ const jsonLd = [
     cursor: zoom-in;
   }
 
+  /* A bench drawing as the signature: on the bench's own mat, centered (Dec 3). */
+  .case__sig--bench {
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    background: var(--bench-mat);
+  }
+
+  .case__sig--bench :global(.case__bench) {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+  }
+
   /* The frame clips overflow and the image would cover an inset outline, so the focus ring is drawn on top. */
   .shot__link:focus-visible {
     outline: none;
@@ -786,6 +994,8 @@ const jsonLd = [
 
 <script>
   import { mountFigureViewer } from '../scripts/figure-viewer';
+  import { mountCaseFigures } from '../scripts/case-figures';
+  mountCaseFigures();
   document.querySelectorAll<HTMLElement>('[data-fig-viewer]').forEach(mountFigureViewer);
   // Highlight the table of contents entry for the section in view.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];

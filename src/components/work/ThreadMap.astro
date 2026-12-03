@@ -38,6 +38,15 @@ const nameOf = (p: Project) => {
   return t.length <= 22 || !sh ? t : sh;
 };
 
+// The phone map's labels run sideways from the line: a name longer than 24 characters takes two lines,
+// split at the space nearest its middle (Dec 3, for "Small-world networks underwater").
+const linesOf = (name: string) => {
+  if (name.length <= 24 || !name.includes(' ')) return [name];
+  const spaces = [...name.matchAll(/ /g)].map((m) => m.index!);
+  const at = spaces.reduce((a, b) => (Math.abs(b - name.length / 2) < Math.abs(a - name.length / 2) ? b : a));
+  return [name.slice(0, at), name.slice(at + 1)];
+};
+
 // Pictures: covers at twice the station's drawn size.
 const pics = Object.fromEntries(
   await Promise.all(P.filter((p) => p.data.cover).map(async (p) => [p.id, (await getImage({ src: p.data.cover!, width: 160, format: 'webp', quality: 70 })).src])),
@@ -249,8 +258,12 @@ const V_ = build('v');
           return (
             <g class="tmap__lbl" data-lines={s.p.data.threads.join(' ')} aria-hidden="true">
               <path class="tmap__lead" d={`M${s.b[0] + g.R + 6} ${s.cy}H${lx - 6}`} />
-              <text x={lx} y={s.cy + 5}>
-                {nameOf(s.p)}
+              <text x={lx} y={s.cy + 5 - (linesOf(nameOf(s.p)).length - 1) * 8.5}>
+                {linesOf(nameOf(s.p)).map((l, i) => (
+                  <tspan x={lx} dy={i ? 17 : 0}>
+                    {l}
+                  </tspan>
+                ))}
               </text>
             </g>
           );

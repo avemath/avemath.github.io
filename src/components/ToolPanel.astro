@@ -6,9 +6,11 @@ import Terms from '@/components/Terms.astro';
 // Explorer Swim, the intake form fills, a row lands in the sheet and the lesson report prints. The
 // flow plays when the panel scrolls into view and again on hover or focus; with reduced motion it
 // shows its finished state. A real screenshot of the tool shows beside it when the repo has one.
+// A personal tool (the planner, Dec 3) has no flow: its own screenshot fills the figure, and it is
+// labeled "Personal tool" instead of its type.
 import { Image } from 'astro:assets';
 import type { Project } from '@/lib/projects';
-import { projectHref, typeLabels } from '@/lib/projects';
+import { projectHref, typeLabels, personalTools } from '@/lib/projects';
 import runSheet from '@/assets/projects/plv-abstract-builder/run-sheet.png';
 
 interface Props {
@@ -18,7 +20,10 @@ interface Props {
 }
 const { project, fig, flip = false } = Astro.props;
 const d = project.data;
+const personal = personalTools.has(project.id);
 const kind = project.id === 'plv-abstract-builder' ? 'plv' : 'swim';
+// TODO(ave): check wording (Dec 3).
+const kindLabel = personal ? 'Personal tool' : typeLabels[d.type];
 const shot = kind === 'plv' ? { src: runSheet, alt: d.gallery?.[0]?.alt ?? 'The run sheet step of the PLV Abstract Builder.' } : null;
 const flowLabel =
   kind === 'plv'
@@ -28,7 +33,14 @@ const flowLabel =
 
 <article class:list={['tool paper', { 'tool--flip': flip }]} aria-labelledby={`tool-${project.id}`} data-tool-panel>
   <div class="tool__fig">
-    <p class="fig__label tool__label">Fig. {String(fig).padStart(2, '0')} / {typeLabels[d.type]}</p>
+    <p class="fig__label tool__label">Fig. {String(fig).padStart(2, '0')} / {kindLabel}</p>
+    {personal && d.cover ? (
+      <figure class="tool__shot tool__shot--own">
+        <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[480, 720, 960]} sizes="(min-width: 960px) 40rem, 92vw" quality={78} loading="lazy" />
+        {/* TODO(ave): check wording (Dec 3). */}
+        <figcaption>Today, with sample entries.</figcaption>
+      </figure>
+    ) : (<>
     <svg class:list={['flow', `flow--${kind}`]} viewBox="0 0 640 300" role="img" aria-label={flowLabel}>
       {
         kind === 'plv' ? (
@@ -99,6 +111,7 @@ const flowLabel =
         )
       }
     </svg>
+    </>)}
     {
       shot && (
         <figure class="tool__shot">
@@ -109,7 +122,7 @@ const flowLabel =
     }
   </div>
   <div class="tool__text">
-    <p class="eyebrow tool__eyebrow">{typeLabels[d.type]} · {d.status === 'live' ? 'Live' : d.status}</p>
+    <p class="eyebrow tool__eyebrow">{kindLabel} · {d.status === 'live' ? 'Live' : d.status}</p>
     <h3 id={`tool-${project.id}`} class="tool__title">{d.title}</h3>
     <p class="tool__summary">{d.summary}</p>
     {d.outcome && <p class="tool__outcome">{d.outcome}</p>}
@@ -330,6 +343,13 @@ const flowLabel =
     height: auto;
     border: 1px solid var(--line);
     box-shadow: var(--shadow);
+  }
+
+  /* The planner's screenshot is tall: shown from the top, cropped to a 4:3 window. */
+  .tool__shot--own :global(img) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
   }
 
   .tool__shot figcaption {

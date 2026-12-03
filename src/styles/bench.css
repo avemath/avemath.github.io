@@ -1,0 +1,352 @@
+/* The bench drawing and its objects: global so the same drawings read the same inside the detail panel,
+   the thread map and every lone copy of a drawing (BenchThumb.astro, on the course cards and a case
+   study's hero), and kept under .bench so the short class names stay put. Moved out of Workbench.astro
+   on Dec 3 so pages without the bench can load it. */
+/* ---- The bench drawing ---- */
+.bench .mat {
+  fill: var(--bench-mat);
+}
+
+.bench .g1 {
+  stroke: var(--bench-grid);
+  stroke-width: 1;
+}
+
+.bench .g2,
+.bench .tick {
+  stroke: var(--bench-grid2);
+  stroke-width: 1.5;
+}
+
+.bench .ln {
+  fill: var(--bench-obj);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transition: stroke 0.2s;
+}
+
+.bench .ln2 {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.bench .ink {
+  fill: var(--ink);
+}
+
+.bench .ink-line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.bench .screen {
+  fill: var(--screen);
+}
+
+/* The client prints: the About prints' paper, a finer outline, a soft shadow under. */
+.bench .ln.print {
+  fill: var(--photo);
+  stroke-width: 1.25;
+}
+
+.bench .print-shadow {
+  fill: var(--print-shade);
+  opacity: 0.14;
+}
+
+/* The site screenshots on the bench (the laptop, the prints) dim in dark mode like every other screenshot. */
+.bench image {
+  filter: var(--plot-dim);
+}
+
+/* Black on the dark mat needs more weight to read as a shadow. */
+[data-theme="dark"] .bench .print-shadow {
+  opacity: 0.45;
+}
+
+.bench .ln.screen {
+  fill: var(--screen);
+}
+
+/* This semester's tray: a shallow tray on the mat, a step darker inside. */
+.bench .tray__body {
+  fill: var(--bench-obj);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.bench .tray__floor {
+  fill: color-mix(in srgb, var(--bench-mat) 55%, var(--bench-obj));
+  stroke: var(--bench-grid2);
+  stroke-width: 1.5;
+}
+
+.bench .tray__shadow {
+  fill: var(--print-shade);
+  opacity: 0.12;
+}
+
+[data-theme="dark"] .bench .tray__shadow {
+  opacity: 0.4;
+}
+
+.bench .water {
+  fill: var(--bench-water);
+}
+
+.bench .pool {
+  stroke: var(--teal);
+  stroke-width: 1.5;
+}
+
+.bench .manila,
+.bench .ln.manila {
+  fill: var(--bench-manila);
+}
+
+.bench .tape {
+  fill: var(--bench-manila);
+  opacity: 0.8;
+}
+
+.bench .board {
+  fill: #b88a55;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.bench .hw {
+  font-family: var(--font-hand);
+  font-size: 15px;
+  fill: var(--rose-ink);
+}
+
+.bench .hw--sm {
+  font-size: 13px;
+}
+
+.bench .mono-ink {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--ink);
+}
+
+.bench .print-name {
+  font-family: var(--font-hand);
+  font-size: 12px;
+  fill: var(--photo-ink);
+}
+
+.bench .rp-ram {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  fill: var(--rose);
+}
+
+.bench .rp-page {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-style: italic;
+  fill: var(--rose);
+}
+
+/* LEDs: the site's screen colors, off a step lighter than the panel. */
+.bench .led-off {
+  fill: color-mix(in srgb, var(--screen) 88%, #ffffff);
+}
+
+.bench .led-t {
+  fill: var(--screen-teal, #7ccac3);
+}
+
+.bench .led-l {
+  fill: var(--screen-accent);
+}
+
+.bench .led-r {
+  fill: var(--screen-hot);
+}
+
+.bench .led-pk {
+  fill: var(--screen-ink);
+}
+
+.bench .scope-grid {
+  stroke: var(--screen-line);
+  stroke-width: 1;
+}
+
+.bench .chip {
+  fill: color-mix(in srgb, var(--screen) 70%, var(--screen-accent));
+}
+
+.bench .chip.is-on {
+  fill: color-mix(in srgb, var(--screen-accent) 70%, var(--screen));
+}
+
+.bench .chip.is-now {
+  fill: var(--screen-accent);
+}
+
+.bench .car {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.bench .car--a {
+  fill: #d95319;
+}
+
+.bench .car--b {
+  fill: #0072bd;
+}
+
+.bench .arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 6;
+}
+
+.bench .ray {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  opacity: 0.85;
+}
+
+.bench .ssp {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.bench .ripple {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.bench .net-link {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.bench .net-node {
+  fill: var(--accent);
+}
+
+.bench .net-pk,
+.bench .listener {
+  fill: var(--rose);
+}
+
+.bench .contour {
+  fill: none;
+  stroke: var(--bench-grid2);
+  stroke-width: 1.2;
+}
+
+.bench .parcel {
+  fill: rgb(232 196 60 / 0.25);
+  stroke: #d9a920;
+  stroke-width: 2.5;
+}
+
+.bench .tick.is-on,
+.bench .tick {
+  fill: none;
+}
+
+.bench path.tick {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  opacity: 0;
+}
+
+.bench path.tick.is-on {
+  opacity: 1;
+}
+
+.bench .laptop__screen {
+  display: none;
+}
+
+.bench .laptop__screen.is-on {
+  display: inline;
+}
+
+/* ---- The objects as buttons ---- */
+.bench .obj {
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1),
+    filter 0.25s;
+}
+
+.bench .obj__hit {
+  fill: transparent;
+}
+
+.bench .obj__tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.bench .obj__ring {
+  fill: none;
+  stroke: none;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+
+/* Hover or focus: it lifts, with a soft shadow, and its lines turn green. */
+.bench .obj:hover,
+.bench .obj:focus-visible {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 8px 10px rgb(10 30 20 / 0.28));
+}
+
+.bench .obj:hover .ln,
+.bench .obj:focus-visible .ln,
+.bench .obj.is-sel .ln {
+  stroke: var(--accent);
+}
+
+.bench .obj:hover .obj__tag,
+.bench .obj:focus-visible .obj__tag,
+.bench .obj.is-sel .obj__tag {
+  fill: var(--accent-ink);
+}
+
+.bench .obj:focus-visible .obj__ring {
+  stroke: var(--focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bench .obj {
+    transition: none;
+  }
+
+  .bench .obj:hover,
+  .bench .obj:focus-visible {
+    transform: none;
+  }
+}
+
+html[data-motion="reduce"] .bench .obj {
+  transition: none;
+}
+
+html[data-motion="reduce"] .bench .obj:hover,
+html[data-motion="reduce"] .bench .obj:focus-visible {
+  transform: none;
+}
