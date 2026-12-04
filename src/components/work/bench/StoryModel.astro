@@ -1,6 +1,8 @@
 ---
 // EE 4745 as a page the model might write: a line in Kalam starting a story, ruled lines after it,
-// and a row of small boxes for the tokens it reads one at a time.
+// and a row of small boxes for the tokens it reads one at a time. On the bench (src/scripts/workbench.ts)
+// the boxes appear one at a time, the newest marked, like text being written; the still frame is this
+// drawing as built.
 import { moveTo, type BenchSpot } from '@/lib/bench';
 const { spot } = Astro.props as { spot: BenchSpot };
 ---
@@ -10,6 +12,8 @@ const { spot } = Astro.props as { spot: BenchSpot };
   <rect class="ln" x="878" y="734" width="232" height="116" rx="2" />
   <text class="hw" x="892" y="762">Once upon a time,</text>
   {[0, 1, 2].map((k) => <line class="ln2" x1="892" y1={778 + k * 16} x2={1094 - k * 30} y2={778 + k * 16} />)}
-  {Array.from({ length: 8 }, (_, k) => <rect class="ln2" x={892 + k * 24} y="830" width="20" height="12" rx="2" />)}
-  <rect class="net-pk" x={892 + 7 * 24} y="830" width="20" height="12" rx="2" />
+  <g data-tokens>
+    {Array.from({ length: 8 }, (_, k) => <rect class="ln2" x={892 + k * 24} y="830" width="20" height="12" rx="2" />)}
+    <rect class="net-pk" x={892 + 7 * 24} y="830" width="20" height="12" rx="2" />
+  </g>
 </g>

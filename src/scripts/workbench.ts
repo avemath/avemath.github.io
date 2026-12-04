@@ -46,8 +46,8 @@ export function mountWorkbench() {
     if (slot && art && !slot.childElementCount) {
       const copy = art.cloneNode(true) as SVGGElement;
       copy.querySelectorAll('[data-perch]').forEach((e) => e.removeAttribute('data-perch'));
-      copy.querySelectorAll('[data-led],[data-chips],[data-arcs],[data-tank],[data-pool],[data-ticks],[data-rays],[data-pk],[data-now],[data-fill],[data-wave],[data-sink],[data-sw]').forEach((e) => {
-        for (const a of ['data-led', 'data-chips', 'data-arcs', 'data-tank', 'data-pool', 'data-ticks', 'data-rays', 'data-pk', 'data-now', 'data-fill', 'data-wave', 'data-sink', 'data-sw']) e.removeAttribute(a);
+      copy.querySelectorAll('[data-led],[data-chips],[data-arcs],[data-tank],[data-pool],[data-ticks],[data-rays],[data-pk],[data-now],[data-fill],[data-wave],[data-sink],[data-sw],[data-tokens]').forEach((e) => {
+        for (const a of ['data-led', 'data-chips', 'data-arcs', 'data-tank', 'data-pool', 'data-ticks', 'data-rays', 'data-pk', 'data-now', 'data-fill', 'data-wave', 'data-sink', 'data-sw', 'data-tokens']) e.removeAttribute(a);
       });
       slot.append(...copy.childNodes);
     }
@@ -120,6 +120,10 @@ export function mountWorkbench() {
   // Each leg: from node, to node, seconds moving, seconds resting after.
   const swLegs: [number, number, number, number][] = [[10, 11, 0.55, 0.35], [11, 0, 0.55, 0.35], [0, 1, 0.55, 0.45], [1, 7, 1.3, 0.35], [7, 6, 0.55, 1.6]];
   const SW_PERIOD = swLegs.reduce((t, l) => t + l[2] + l[3], 0) + 0.4;
+  // EE 4745: the story page's token boxes appear one at a time, the newest marked, then the row starts over.
+  const tokens = svg.querySelector<SVGGElement>('[data-tokens]');
+  const tokBoxes = tokens ? [...tokens.querySelectorAll<SVGRectElement>('rect.ln2')] : [];
+  const tokPk = tokens?.querySelector<SVGRectElement>('rect.net-pk');
   const pts: number[][] = pk ? JSON.parse(pk.dataset.pts!) : [];
 
   // The LED panel runs the firmware model on its demo track, as the site's LED demo does.
@@ -249,6 +253,13 @@ export function mountWorkbench() {
       swDot.style.opacity = Math.min(1, k / 0.04, (1 - k) / 0.04).toFixed(2);
       swTarget.style.opacity = '1';
     }
+    if (tokBoxes.length && tokPk) {
+      const n = Math.floor(s * 1.5) % (tokBoxes.length + 3);
+      tokBoxes.forEach((b, i) => (b.style.opacity = i < n ? '' : '0'));
+      const at = Math.min(n, tokBoxes.length) - 1;
+      if (at >= 0) tokPk.setAttribute('x', tokBoxes[at].getAttribute('x') || '0');
+      tokPk.style.opacity = at >= 0 ? '' : '0';
+    }
     raf = requestAnimationFrame(frame);
   };
   const still = () => {
@@ -266,6 +277,11 @@ export function mountWorkbench() {
     sink?.classList.remove('is-hit');
     if (swDot) swDot.style.opacity = '0';
     if (swTarget) swTarget.style.opacity = '0';
+    tokBoxes.forEach((b) => (b.style.opacity = ''));
+    if (tokPk && tokBoxes.length) {
+      tokPk.setAttribute('x', tokBoxes[tokBoxes.length - 1].getAttribute('x') || '0');
+      tokPk.style.opacity = '';
+    }
   };
   // The motion waits until the page has loaded and the browser is idle, so it never competes with
   // first paint.
