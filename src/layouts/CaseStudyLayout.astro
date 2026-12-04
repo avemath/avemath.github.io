@@ -245,7 +245,19 @@ const jsonLd = [
         <section id="gallery" class="case__gallery-wrap" aria-labelledby="gallery-title">
           <h2 id="gallery-title" class="section-title section-title--sm">Gallery</h2>
           <div class="case__gallery">
-            {d.gallery.map((g, i) => (
+            {d.gallery.map((g, i) => 'video' in g && g.webm && g.description ? (
+              <figure class="shot shot--clip" data-reveal data-clip>
+                <div class="shot__img clip">
+                  <video muted loop playsinline preload="none" controls poster={posters.get(g.video)} aria-label={g.alt}>
+                    <source src={g.webm} type="video/webm" />
+                    <source src={g.video} type="video/mp4" />
+                    <track kind="captions" src={g.captions} srclang="en" label="English" />
+                  </video>
+                </div>
+                {g.caption && <figcaption>{g.caption}</figcaption>}
+                <details class="clip__text"><summary>Text description</summary><p>{g.description}</p></details>
+              </figure>
+            ) : (
               <figure class="shot" data-reveal>
                 <div class="shot__img">
                   {'video' in g ? (
@@ -731,7 +743,7 @@ const jsonLd = [
     filter: var(--plot-dim);
   }
 
-  .case__prose :global(.clip__btn) {
+  :is(.case__prose, .case__gallery) :global(.clip__btn) {
     display: inline-flex;
     align-items: center;
     margin-top: 0.6rem;
@@ -747,29 +759,29 @@ const jsonLd = [
     cursor: pointer;
   }
 
-  .case__prose :global(.clip__btn::before) {
+  :is(.case__prose, .case__gallery) :global(.clip__btn::before) {
     content: '\25B6\FE0E';
     margin-right: 0.45rem;
     font-size: 0.8em;
   }
 
-  .case__prose :global(.clip__btn[data-state='playing']::before) {
+  :is(.case__prose, .case__gallery) :global(.clip__btn[data-state='playing']::before) {
     content: '\275A\275A';
     letter-spacing: -0.2em;
   }
 
-  .case__prose :global(.clip__btn:focus-visible) {
+  :is(.case__prose, .case__gallery) :global(.clip__btn:focus-visible) {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 
-  .case__prose :global(.clip__text) {
+  :is(.case__prose, .case__gallery) :global(.clip__text) {
     margin-top: 0.5rem;
     font-size: var(--fs-15);
     color: var(--text-soft);
   }
 
-  .case__prose :global(.clip__text summary) {
+  :is(.case__prose, .case__gallery) :global(.clip__text summary) {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -779,11 +791,11 @@ const jsonLd = [
     cursor: pointer;
   }
 
-  .case__prose :global(.clip__text summary::-webkit-details-marker) {
+  :is(.case__prose, .case__gallery) :global(.clip__text summary::-webkit-details-marker) {
     display: none;
   }
 
-  .case__prose :global(.clip__text summary::before) {
+  :is(.case__prose, .case__gallery) :global(.clip__text summary::before) {
     content: '+';
     display: grid;
     place-items: center;
@@ -794,16 +806,16 @@ const jsonLd = [
     line-height: 1;
   }
 
-  .case__prose :global(.clip__text[open] summary::before) {
+  :is(.case__prose, .case__gallery) :global(.clip__text[open] summary::before) {
     content: '\00d7';
   }
 
-  .case__prose :global(.clip__text summary:focus-visible) {
+  :is(.case__prose, .case__gallery) :global(.clip__text summary:focus-visible) {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 
-  .case__prose :global(.clip__text p) {
+  :is(.case__prose, .case__gallery) :global(.clip__text p) {
     margin: 0.25rem 0 0;
   }
 
@@ -882,6 +894,16 @@ const jsonLd = [
 
   .shot__img :global(video) {
     background: var(--screen);
+  }
+
+  /* A clip that plays like the ones in the text: its button and text description sit under the frame,
+     so it is a plain block, not the two-row grid (the gallery is one column). */
+  .shot--clip {
+    display: block;
+  }
+
+  .shot--clip figcaption {
+    margin-top: 0.5rem;
   }
 
   /* The clips are about 860 to 960 px wide; shown any wider they turn soft, so they stop there. */

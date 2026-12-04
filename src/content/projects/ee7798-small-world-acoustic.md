@@ -33,9 +33,37 @@ threads: [signals]
 #   panels on their own, stacked on phones): results/stage4_gap_sweep_FIGURE_MODEL.csv (OneDrive EE 7798/Project/paper19_extension),
 #   with stage4_extension's rules and the 5.5 km range line, in the site style (Dec 3; replaces the Dec 2 redraw).
 #   link-cost-etx.png: results/stage3_link_cost.csv. 1.0 to 4.5 km, 1.02 at 5 km, 1.37 at 5.25 km, unusable from 5.5 km checked Dec 3.
-# The underwater-links clip is held off the page (Dec 3) until Ave re-exports it with the range at about 5.5 km.
-#   Its files and figure markup are in docs/held/ee7798-underwater-links/ (README there says how to add it back).
+#   /media/ee7798-underwater-links.*: showcase/media/ee7798-underwater-links.mp4 after PR #2 (Dec 4: the range line now reads
+#   "link range = about 5.5 km", checked on a frame), with a WebM copy. Its words are burned in, and the text description covers the .vtt.
+#   Its chart's labels (16.4 and 9.2 at 0.5 km, 28.3 and 27.4 at 8 km) match the stage 4 CSV.
+#   The two gallery clips: showcase/media/ee7798-demo-one-message.mp4 and ee7798-lemma1-halving.mp4 with their .vtt and posters (Dec 4).
+#   The one-message clip's last frame reads "hops: 14" (oblivious) and "hops: 10" (demand-aware); its .vtt gives them as the
+#   averages over 3,000 draws (x = 5, y = 12, p = 0.5).
 # TODO(ave): check wording of every figure caption and alt text (Dec 3).
+# TODO(ave): check wording (Dec 4): the underwater clip's alt text and caption, now the ones in the repo's showcase/README.md.
+gallery:
+  - video: /media/ee7798-demo-one-message.mp4
+    webm: /media/ee7798-demo-one-message.webm
+    poster: ../../assets/projects/ee7798-small-world-acoustic/ee7798-demo-one-message-poster.png
+    captions: /media/ee7798-demo-one-message.vtt
+    loop: true
+    # TODO(ave): check wording (Dec 4): alt text from the repo's README, caption is your sentence, text description from the clip's .vtt.
+    alt: Animation of one message routed from the same start to the same target on two rings of clustered nodes. On the left, with oblivious links, the message takes 14 hops. On the right, with demand-aware links, one long link jumps from 8 clusters away to 3 and the message arrives in 10 hops.
+    # TODO(ave): check this number (14 and 10: the clip's last frame and its .vtt).
+    caption: The same message, from the same start to the same target, takes 14 hops with Kleinberg's oblivious links and 10 with the paper's demand-aware links, because one long link lets it skip most of the ring.
+    # TODO(ave): check wording.
+    description: Two rings of clustered nodes, each with the same start and the same target. On the left, with Kleinberg-style oblivious links, the message works its way around the ring and arrives in 14 hops. On the right, with demand-aware links, one long link jumps from 8 clusters away down to 3, and a few more hops finish the trip in 10. Averaged over 3,000 random draws of the links, that's about 14 hops oblivious and 10 demand-aware.
+  - video: /media/ee7798-lemma1-halving.mp4
+    webm: /media/ee7798-lemma1-halving.webm
+    poster: ../../assets/projects/ee7798-small-world-acoustic/ee7798-lemma1-halving-poster.png
+    captions: /media/ee7798-lemma1-halving.vtt
+    loop: true
+    # TODO(ave): check wording (Dec 4): alt text from the repo's README, caption is your sentence, text description from the clip's .vtt.
+    alt: Animation. A ring of clusters unrolls into a line between a message and its target. A shaded zone covers every cluster within half the distance to the target. Each hop, the current node's long link either lands outside the zone or inside it; a link into the zone cuts the distance from 12 to 4, then the zone shrinks and it repeats until the message reaches the target.
+    # TODO(ave): check wording.
+    caption: This is the idea behind the paper's Lemma 1. One long link into the zone within half the remaining distance at least halves the distance to the target, so a message only needs about log y of those jumps.
+    # TODO(ave): check wording.
+    description: Each circle is one whole cluster, drawn as a single node on the ring, and the message starts 14 clusters from its target. The ring unrolls into a line between them, and a shaded zone covers every cluster within half that distance, 7, of the target. On the first hop the node's link is short and lands outside the zone. On the second, the link lands inside it, and the distance drops from 12 to 4. The zone shrinks to within 2 of the target; a short hop brings the message one cluster closer, and the next lands on the target. Each halving took two hops.
 # TODO(ave): check wording of "Where it stands" (Dec 3: a lead sentence and three bullets, same numbers; the private-code sentence is gone).
 ---
 
@@ -82,6 +110,17 @@ The paper's rule wins on hop count, but once each link has an acoustic cost, its
 ![The share of nodes whose shortcut is out of range against the gap: about 25% at 0.5 km rising to about 62% past 5.5 km for the plain rules, and zero for both cost-aware rules.](../../assets/projects/ee7798-small-world-acoustic/routing-cost-gap-panel-3-range-dark.png)
 
 <figcaption>Routing cost as the gap between the two clusters widens (x = 5, y = 20, p = 0.5). Hop count, as in the paper; expected transmissions per message once each link has an acoustic cost; and the share of nodes whose shortcut is out of range. The dashed line marks the acoustic range, about 5.5 km.</figcaption>
+</figure>
+
+<figure class="case__fig case__fig--clip" data-clip>
+<div class="clip">
+<video controls muted loop playsinline preload="none" width="1280" height="480" poster="/media/ee7798-underwater-links-poster.webp" aria-label="Animation. Left, six colored clusters of nodes sit on a ring with straight long-range links drawn across it. As the gaps between clusters grow, the ring gets bigger, the links get longer, and they fail one at a time, longest first, until a counter reads 0 of 6 working. Right, a line chart traces transmissions per message for both rules as the gap grows from 0.5 to 8 km. Demand-aware starts far below oblivious, the two lines meet near 4.5 km, and past the link range of about 5.5 km demand-aware ends slightly above.">
+<source src="/media/ee7798-underwater-links.webm" type="video/webm">
+<source src="/media/ee7798-underwater-links.mp4" type="video/mp4">
+</video>
+</div>
+<figcaption>Why the advantage fades underwater. The ring is a six-cluster sketch; the chart is my simulation (x = 5, y = 20, p = 0.5): 9.2 against 16.4 transmissions at a 0.5 km gap, about even by 4.5 km.</figcaption>
+<details class="clip__text"><summary>Text description</summary><p>Six clusters of nodes sit close together on a ring, and every long-range link works, even straight across. As the gaps between clusters grow, the ring gets bigger and every link gets longer. Sound fades with distance, so the longest links fail first, and a counter of working links drops from 6 of 6 to 0 of 6. Beside the ring, a chart traces transmissions per message for both rules as the gap grows from 0.5 to 8 km: demand-aware starts far below oblivious, the two meet near 4.5 km, and once the long links are gone demand-aware ends slightly above. With no long links left, both rules cross the gaps the same slow way, so the advantage is gone.</p></details>
 </figure>
 
 Under the other reading of the paper's model, all four rules land within about 0.6 transmissions of each other.

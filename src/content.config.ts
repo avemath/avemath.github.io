@@ -56,7 +56,9 @@ const projects = defineCollection({
       mobile: image().optional(),
       coverAlt: z.string().optional(),
       // A gallery item is a photo, or a short clip: an mp4 in public/media with a poster image,
-      // a WebVTT captions file and a plain-language alt, never autoplayed.
+      // a WebVTT captions file and a plain-language alt, never autoplayed. A clip with a WebM copy
+      // and a text description plays like a clip in the text (Dec 4): muted and looping while on
+      // screen, with its own Play and Pause button, and only the poster with reduced motion.
       gallery: z
         .array(
           z.union([
@@ -68,6 +70,8 @@ const projects = defineCollection({
               alt: z.string(),
               caption: z.string().optional(),
               loop: z.boolean().default(false),
+              webm: z.string().startsWith('/media/').optional(),
+              description: z.string().optional(),
             }),
           ]),
         )

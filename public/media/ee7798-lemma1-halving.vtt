@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.000 --> 00:03.500
+[No sound] Each circle is one whole cluster, drawn as a single supernode on the ring. The message is 14 clusters from the target the short way.
+
+00:03.500 --> 00:06.500
+Zoom in on the stretch of clusters between the message and the target.
+
+00:06.500 --> 00:11.500
+The message is J = 14 clusters away. The zone: every cluster within J/2 = 7 of the target.
+
+00:11.500 --> 00:17.500
+Hop 1: this node's link is short. Greedy takes it, but it lands outside the zone.
+
+00:17.500 --> 00:23.500
+Hop 2: this link lands inside the zone. Distance drops from 12 to 4.
+
+00:23.500 --> 00:28.000
+Halving 1 done in 2 hops. Now J = 4, so the new zone is within J/2 = 2 of the target.
+
+00:28.000 --> 00:34.000
+Hop 3: a short link again, outside the new zone. One cluster closer.
+
+00:34.000 --> 00:44.000
+Hop 4: lands on the target cluster. Each halving took 2 hops here.

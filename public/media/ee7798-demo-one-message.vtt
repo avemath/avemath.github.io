@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00.000 --> 00:05.000
+[No sound] One message, same start and same target, under both rules: Kleinberg-style oblivious links on the left, demand-aware links on the right.
+
+00:05.000 --> 00:10.000
+On the right, one long-range edge jumps from 8 clusters away down to 3, and a few more hops finish the trip.
+
+00:10.000 --> 00:14.700
+Averaged over 3,000 random draws of the links: about 14 hops oblivious, 10 demand-aware.

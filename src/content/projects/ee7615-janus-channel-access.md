@@ -43,6 +43,9 @@ threads: [signals]
 # TODO(ave): check wording of "What I built".
 # TODO(ave): check wording of "What I found" and its new summary line (Dec 2).
 # Every number in "What I found" checked against plots_ack.py's printout on Dec 2 (results/runs_ack.csv, Nov 10 rerun): all match.
+# TODO(ave): check wording (Dec 4) of the collision line under the bullets. results/runs.csv, experiment fig2 (nodes 1 to 5 km, no ACKs),
+#   G = 0.53, 10 seeds: JANUS collision_frac 0.569, delay 16.75 s, peak throughput 0.216; ALOHA 0.561, 3.01 s. Checked Dec 4.
+# TODO(ave): check this number (57%, 56%, 16.7 s, 3.0 s, G = 0.53).
 # TODO(ave): check wording of "What's left" (Dec 3: the private-code sentence is gone; the meta row already says it).
 # TODO(ave): check wording of every figure caption and alt text, and the animation's text description (Dec 3).
 ---
@@ -104,6 +107,8 @@ These come from the four-node runs with acknowledgments (nodes at 1, 2, 3 and 5 
 - Against plain ALOHA, the agent is about even: it's ahead by at most 0.0015 at light loads, and from a load of 0.15 up the difference is within the noise.
 - Turning the reservation off lifts the JANUS default to about 0.128, so in these runs the reservation costs more than it protects.
 - At a load of 0.2, the best single fixed setting for every node beat the agent by 0.019, so the agent hasn't found the best setting yet.
+
+Without acknowledgments, at the load where the JANUS default peaks (offered load G = 0.53), it collided about as often as ALOHA, which never listens: 57% of transmissions against 56%, with an average delay of 16.7 s against 3.0 s.
 
 <figure class="case__fig case__fig--plot">
 
