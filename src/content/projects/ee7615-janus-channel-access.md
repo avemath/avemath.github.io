@@ -46,6 +46,10 @@ threads: [signals]
 # TODO(ave): check wording (Dec 4) of the collision line under the bullets. results/runs.csv, experiment fig2 (nodes 1 to 5 km, no ACKs),
 #   G = 0.53, 10 seeds: JANUS collision_frac 0.569, delay 16.75 s, peak throughput 0.216; ALOHA 0.561, 3.01 s. Checked Dec 4.
 # TODO(ave): check this number (57%, 56%, 16.7 s, 3.0 s, G = 0.53).
+# TODO(ave): check wording (Dec 4) of the link-budget paragraph after the collision line (your text).
+#   link_budget.py and results/link_budget.csv: 170 dB source (the script: 172 dB is about 1 W), wind 10 m/s, 5 km,
+#   Ec/N0 needed for 99% of packets 12.5 dB; at 5 km about 32.9 dB with k = 1.5 (20.4 dB margin), about 14.5 dB with
+#   k = 2 (2.0 dB margin). Checked Dec 4. "170 dB" is written "170 decibel (dB)" here, the first dB on the page (the terms check).
 # TODO(ave): check wording of "What's left" (Dec 3: the private-code sentence is gone; the meta row already says it).
 # TODO(ave): check wording of every figure caption and alt text, and the animation's text description (Dec 3).
 ---
@@ -109,6 +113,8 @@ These come from the four-node runs with acknowledgments (nodes at 1, 2, 3 and 5 
 - At a load of 0.2, the best single fixed setting for every node beat the agent by 0.019, so the agent hasn't found the best setting yet.
 
 Without acknowledgments, at the load where the JANUS default peaks (offered load G = 0.53), it collided about as often as ALOHA, which never listens: 57% of transmissions against 56%, with an average delay of 16.7 s against 3.0 s.
+
+To check that noise wasn't the real limit, I also ran a link budget. With a 170 decibel (dB) source, just under 1 W, in 10 m/s wind, a JANUS signal at 5 km arrives about 20 dB above the 12.5 dB needed for 99% of packets with typical spreading, and still clears it by about 2 dB with the worst-case spreading. So the losses in my simulations come from nodes talking over each other, not from a weak signal.
 
 <figure class="case__fig case__fig--plot">
 

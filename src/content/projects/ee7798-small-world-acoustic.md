@@ -39,6 +39,8 @@ threads: [signals]
 #   The two gallery clips: showcase/media/ee7798-demo-one-message.mp4 and ee7798-lemma1-halving.mp4 with their .vtt and posters (Dec 4).
 #   The one-message clip's last frame reads "hops: 14" (oblivious) and "hops: 10" (demand-aware); its .vtt gives them as the
 #   averages over 3,000 draws (x = 5, y = 12, p = 0.5).
+#   Dec 4: no results file or script output has those 3,000-draw averages, so that sentence is out of the text
+#   description and its cue is out of the site's copy of the .vtt.
 # TODO(ave): check wording of every figure caption and alt text (Dec 3).
 # TODO(ave): check wording (Dec 4): the underwater clip's alt text and caption, now the ones in the repo's showcase/README.md.
 gallery:
@@ -49,10 +51,10 @@ gallery:
     loop: true
     # TODO(ave): check wording (Dec 4): alt text from the repo's README, caption is your sentence, text description from the clip's .vtt.
     alt: Animation of one message routed from the same start to the same target on two rings of clustered nodes. On the left, with oblivious links, the message takes 14 hops. On the right, with demand-aware links, one long link jumps from 8 clusters away to 3 and the message arrives in 10 hops.
-    # TODO(ave): check this number (14 and 10: the clip's last frame and its .vtt).
+    # TODO(ave): check this number (14 and 10: the clip's last frame).
     caption: The same message, from the same start to the same target, takes 14 hops with Kleinberg's oblivious links and 10 with the paper's demand-aware links, because one long link lets it skip most of the ring.
     # TODO(ave): check wording.
-    description: Two rings of clustered nodes, each with the same start and the same target. On the left, with Kleinberg-style oblivious links, the message works its way around the ring and arrives in 14 hops. On the right, with demand-aware links, one long link jumps from 8 clusters away down to 3, and a few more hops finish the trip in 10. Averaged over 3,000 random draws of the links, that's about 14 hops oblivious and 10 demand-aware.
+    description: Two rings of clustered nodes, each with the same start and the same target. On the left, with Kleinberg-style oblivious links, the message works its way around the ring and arrives in 14 hops. On the right, with demand-aware links, one long link jumps from 8 clusters away down to 3, and a few more hops finish the trip in 10.
   - video: /media/ee7798-lemma1-halving.mp4
     webm: /media/ee7798-lemma1-halving.webm
     poster: ../../assets/projects/ee7798-small-world-acoustic/ee7798-lemma1-halving-poster.png
