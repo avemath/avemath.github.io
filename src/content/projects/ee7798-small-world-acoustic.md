@@ -33,11 +33,9 @@ threads: [signals]
 #   panels on their own, stacked on phones): results/stage4_gap_sweep_FIGURE_MODEL.csv (OneDrive EE 7798/Project/paper19_extension),
 #   with stage4_extension's rules and the 5.5 km range line, in the site style (Dec 3; replaces the Dec 2 redraw).
 #   link-cost-etx.png: results/stage3_link_cost.csv. 1.0 to 4.5 km, 1.02 at 5 km, 1.37 at 5.25 km, unusable from 5.5 km checked Dec 3.
-#   /media/ee7798-underwater-links.*: showcase/media/ee7798-underwater-links.mp4 (Dec 3), re-encoded with a WebM copy. Its words are
-#   burned in, and the text description under it covers the .vtt, so the .vtt is not copied.
-#   Its chart's labels (16.4 and 9.2 at 0.5 km, 21.0 and 15.5 at 3.5 km, 27.4 and 28.3 at 8 km) match the stage 4 CSV.
-# TODO(ave): the clip marks the link range at about 5 km; the page and figures say the acoustic range is about 5.5 km.
-# TODO(ave): check wording of every figure caption and alt text, and the clip's caption (Dec 3).
+# The underwater-links clip is held off the page (Dec 3) until Ave re-exports it with the range at about 5.5 km.
+#   Its files and figure markup are in docs/held/ee7798-underwater-links/ (README there says how to add it back).
+# TODO(ave): check wording of every figure caption and alt text (Dec 3).
 # TODO(ave): check wording of "Where it stands" (Dec 3: a lead sentence and three bullets, same numbers; the private-code sentence is gone).
 ---
 
@@ -84,17 +82,6 @@ The paper's rule wins on hop count, but once each link has an acoustic cost, its
 ![The share of nodes whose shortcut is out of range against the gap: about 25% at 0.5 km rising to about 62% past 5.5 km for the plain rules, and zero for both cost-aware rules.](../../assets/projects/ee7798-small-world-acoustic/routing-cost-gap-panel-3-range-dark.png)
 
 <figcaption>Routing cost as the gap between the two clusters widens (x = 5, y = 20, p = 0.5). Hop count, as in the paper; expected transmissions per message once each link has an acoustic cost; and the share of nodes whose shortcut is out of range. The dashed line marks the acoustic range, about 5.5 km.</figcaption>
-</figure>
-
-<figure class="case__fig case__fig--clip" data-clip>
-<div class="clip">
-<video controls muted loop playsinline preload="none" width="1280" height="480" poster="/media/ee7798-underwater-links-poster.webp" aria-label="Animation: six clusters on a ring drift apart and their long links fail, beside a chart of transmissions per message for both rules as the gap grows.">
-<source src="/media/ee7798-underwater-links.webm" type="video/webm">
-<source src="/media/ee7798-underwater-links.mp4" type="video/mp4">
-</video>
-</div>
-<figcaption>Why the lead fades underwater. The ring is a six-cluster sketch; the chart traces my results, 9.2 against 16.4 transmissions at a 0.5 km gap and about even by 4.5 km.</figcaption>
-<details class="clip__text"><summary>Text description</summary><p>Six clusters of nodes sit close together on a ring, and every long-range link works, even straight across. As the gaps between clusters grow, the ring gets bigger and every link gets longer. Sound fades with distance, so the longest links fail first, and a counter of working links drops from 6 of 6 to 0 of 6. Beside the ring, a chart traces transmissions per message for both rules as the gap grows from 0.5 to 8 km: demand-aware starts far below oblivious, the two meet near 4.5 km, and once the long links are gone demand-aware ends slightly above. With no long links left, both rules cross the gaps the same slow way, so the advantage is gone.</p></details>
 </figure>
 
 Under the other reading of the paper's model, all four rules land within about 0.6 transmissions of each other.
