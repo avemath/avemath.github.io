@@ -80,9 +80,9 @@ const order = [...placed].sort((a, b) => {
             <rect class="tray__floor" x={tray.x + 10} y={tray.y + 10} width={tray.w - 20} height={tray.h - 20} rx="8" />
             {/* The label sits on the rim where the row above leaves a gap in its tags (x 700 to 860). */}
             <g transform={`rotate(-1.5 ${tray.x + 452} ${tray.y})`}>
-              <rect class="ln manila" x={tray.x + 378} y={tray.y - 11} width="148" height="28" rx="2" />
+              <rect class="ln manila" x={tray.x + 372} y={tray.y - 12} width="160" height="30" rx="2" />
               {/* TODO(ave): check wording (Dec 3). */}
-              <text class="hw" x={tray.x + 394} y={tray.y + 8}>this semester</text>
+              <text class="hw" x={tray.x + 452} y={tray.y + 8} text-anchor="middle">this semester</text>
             </g>
           </g>
         )

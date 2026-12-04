@@ -33,7 +33,8 @@ export function mountCaseFigures(root: ParentNode = document) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "clip__btn";
-    box.append(btn);
+    // Under the clip, not on it, so it never hides part of the picture.
+    box.after(btn);
     let onScreen = false;
     let held = false; // the visitor paused it, so scrolling never restarts it
     const label = () => {
