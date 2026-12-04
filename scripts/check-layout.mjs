@@ -14,9 +14,10 @@
 // Needs Playwright's Chromium (`npx playwright install chromium`), or set CHROMIUM_PATH to a Chromium binary.
 import { chromium } from 'playwright';
 import { serveDist, localOnly } from './lib/serve-dist.mjs';
-import { LAPTOP } from './lib/viewports.mjs';
+import { LAPTOP, MIDWIDTH } from './lib/viewports.mjs';
 
-// [width, height, pixel density]. Then the laptop sizes display scaling gives (scripts/lib/viewports.mjs).
+// [width, height, pixel density]. Then the laptop sizes display scaling gives and the half-screen
+// widths (scripts/lib/viewports.mjs).
 const SIZES = [
   [1366, 768, 1],
   [1440, 900, 1],
@@ -26,6 +27,7 @@ const SIZES = [
   [375, 667, 1],
   [320, 568, 1],
   ...LAPTOP.map((v) => [v.width, v.height, v.dpr]),
+  ...MIDWIDTH.map((v) => [v.width, v.height, v.dpr]),
 ];
 
 // "Fits on one screen" holds only where the screen is tall enough for it (780px and up). On a shorter
@@ -367,7 +369,7 @@ for (const scheme of ['light', 'dark']) {
 // (figure and text together, below the header), in a plate about 1160px wide and centered, with body
 // text of 16px or more and controls tall enough to use; nothing scrolls sideways on phones ----
 {
-  for (const [w, h, dpr] of [[1440, 900, 1], [1280, 800, 1], [390, 900, 1], [320, 900, 1], ...LAPTOP.map((v) => [v.width, v.height, v.dpr])]) {
+  for (const [w, h, dpr] of [[1440, 900, 1], [1280, 800, 1], [390, 900, 1], [320, 900, 1], ...LAPTOP.map((v) => [v.width, v.height, v.dpr]), ...MIDWIDTH.map((v) => [v.width, v.height, v.dpr])]) {
     for (const theme of ['light', 'dark']) {
       const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
       await page.route(...localOnly(base));
@@ -379,12 +381,16 @@ for (const scheme of ['light', 'dark']) {
       const v = await page.evaluate(() => {
         const panels = [...document.querySelectorAll('[data-depth-panel]')].map((p) => {
           const fig = p.querySelector('.rp__fig')?.getBoundingClientRect();
-          const text = p.querySelector('.rp__text')?.getBoundingClientRect();
+          // Stacked, the text block lets its children into the panel's own column (heading first),
+          // so its box is the union of theirs.
+          const kids = [...(p.querySelector('.rp__text')?.children ?? [])].map((k) => k.getBoundingClientRect()).filter((r) => r.height > 0);
+          const text = kids.length ? new DOMRect(Math.min(...kids.map((r) => r.left)), Math.min(...kids.map((r) => r.top)), Math.max(...kids.map((r) => r.right)) - Math.min(...kids.map((r) => r.left)), Math.max(...kids.map((r) => r.bottom)) - Math.min(...kids.map((r) => r.top))) : null;
+          const head = p.querySelector('.rp__text > :is(h1, h2)')?.getBoundingClientRect();
           const tag = p.querySelector('[data-depth-tag]');
           const box = p.getBoundingClientRect();
           const body = [...p.querySelectorAll('.zone-r__text')].map((e) => parseFloat(getComputedStyle(e).fontSize));
           const controls = [...p.querySelectorAll('button, select, input, a.btn')].filter((e) => e.getBoundingClientRect().width > 0 && !e.closest('[hidden]')).map((e) => ({ h: e.getBoundingClientRect().height, what: e.outerHTML.slice(0, 60) }));
-          return { id: p.id, box: box.toJSON(), body, controls, fig: fig && fig.toJSON(), text: text && text.toJSON(), figCap: !!p.querySelector('.rp__fig figcaption b'), tag: tag && !tag.hidden ? tag.textContent : null };
+          return { id: p.id, box: box.toJSON(), body, controls, fig: fig && fig.toJSON(), text: text && text.toJSON(), head: head && head.toJSON(), figCap: !!p.querySelector('.rp__fig figcaption b'), tag: tag && !tag.hidden ? tag.textContent : null };
         });
         const hb = document.querySelector('[data-header]')?.getBoundingClientRect().bottom ?? 0;
         return { panels, hb, cw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth };
@@ -407,7 +413,7 @@ for (const scheme of ['light', 'dark']) {
           // A plate about 1160px wide at most, centered.
           if (p.box.width > 1180.5) fail(`${w} /research/ #${p.id}: the plate is ${Math.round(p.box.width)}px wide, over 1180`);
           if (Math.abs(p.box.left - (v.cw - p.box.right)) > 1.5) fail(`${w} /research/ #${p.id}: the plate is not centered`);
-        } else if (p.fig.bottom > p.text.top + 1) fail(`${w} /research/ #${p.id}: the figure does not stack above the text`);
+        } else if (!p.head || p.head.bottom > p.fig.top + 1) fail(`${w} /research/ #${p.id}: the heading does not come before the figure`);
       }
       await page.close();
     }
@@ -433,7 +439,7 @@ for (const scheme of ['light', 'dark']) {
     if (Math.abs(Number(gauge) - Number(got.tag)) > 10) fail(`/research/ #${id}: the tag says ${got.tag} m but the gauge reads ${gauge} m when it is centered`);
   }
   await page.close();
-  console.log('Research: five two-column plates at 1440, stacked on phones, no sideways scroll, tags match the gauge.');
+  console.log('Research: five two-column plates at 1440, stacked below 1024 with the heading first, no sideways scroll, tags match the gauge.');
 }
 
 // ---- /work/: never scrolls sideways; the bench shelf scrolls on phones and keeps 44px targets ----

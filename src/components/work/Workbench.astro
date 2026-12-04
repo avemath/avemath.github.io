@@ -103,7 +103,8 @@ const order = [...placed].sort((a, b) => {
     </svg>
   </div>
   <p class="hand bench-hint bench-hint--wide" aria-hidden="true">point at anything on the bench ♡</p>
-  <p class="bench-hint bench-hint--swipe" aria-hidden="true">swipe to see the whole bench</p>
+  {/* TODO(ave): check wording (Dec 4: the shelf now shows on half-screen laptop windows too, where there is no swipe). */}
+  <p class="bench-hint bench-hint--swipe" aria-hidden="true">swipe or scroll sideways to see the whole bench</p>
 
   <div class="bench-detail" data-bench-detail id="bench-detail" tabindex="-1">
     {
@@ -183,8 +184,10 @@ const order = [...placed].sort((a, b) => {
     position: relative;
   }
 
-  /* Phones get the bench as a shelf to scroll sideways, starting at the robot. The page itself
-     never scrolls sideways: only the shelf does. */
+  /* Below 960px of room the bench becomes a shelf to scroll sideways, starting at the robot, drawn
+     at its full 1200px, so its tags (12 drawing units) read at 12px instead of shrinking with the
+     window. The
+     page itself never scrolls sideways: only the shelf does. */
   .bench-shelf {
     border-radius: var(--radius-16);
   }
@@ -195,7 +198,7 @@ const order = [...placed].sort((a, b) => {
     height: auto;
   }
 
-  @container bench (max-width: 698px) {
+  @container bench (max-width: 959px) {
     .bench-shelf {
       overflow-x: auto;
       overscroll-behavior-x: contain;
@@ -204,7 +207,7 @@ const order = [...placed].sort((a, b) => {
     }
 
     .bench-shelf .bench {
-      width: 860px;
+      width: 1200px;
       max-width: none;
     }
   }
@@ -224,7 +227,7 @@ const order = [...placed].sort((a, b) => {
     color: var(--muted);
   }
 
-  @container bench (max-width: 698px) {
+  @container bench (max-width: 959px) {
     .bench-hint--wide {
       display: none;
     }

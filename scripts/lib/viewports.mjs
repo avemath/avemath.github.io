@@ -24,7 +24,11 @@ export const STANDARD = [
   { label: '1920', width: 1920, height: 1080, dpr: 1 },
 ];
 
-export const ALL = [...STANDARD, ...LAPTOP];
+/** Half-screen windows: a browser snapped to half of a scaled laptop screen (half of 1280 at 150%
+    is about 640; half of 1536 at 125% is about 768), and the widths around them. Height 720. */
+export const MIDWIDTH = [600, 640, 700, 768, 820, 900].map((w) => ({ label: `${w}x720`, width: w, height: 720, dpr: 1 }));
+
+export const ALL = [...STANDARD, ...LAPTOP, ...MIDWIDTH];
 
 /** Playwright newPage/newContext options for a viewport. */
 export const pageOpts = (v, extra = {}) => ({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: v.dpr, ...extra });

@@ -363,14 +363,15 @@ const V_ = build('v');
     overflow: visible;
   }
 
-  /* Across the page from 640px; down it below. */
+  /* Across the page from 960px of room; down it below. The across map is 1200 units wide, so any
+     narrower and its labels shrink under 12px; the down map keeps them at full size. */
   .tmap__svg--v {
     display: none;
     max-width: 30rem;
     margin-inline: auto;
   }
 
-  @container tmap (max-width: 588px) {
+  @container tmap (max-width: 959px) {
     .tmap__svg--h {
       display: none;
     }

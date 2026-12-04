@@ -1,6 +1,7 @@
 // Full-page screenshots of the given pages at 1440x900 and 390x844, light and dark, with motion
 // reduced, into the folder given as the first argument. Run after a build:
 // `node scripts/shoot-pages.mjs <out-dir> /work/ /work/rampage/ ...`
+// SHOOT_SIZES=640x720,768x720 picks other sizes; SHOOT_SCHEMES=light picks one theme.
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import { serveDist, localOnly } from "./lib/serve-dist.mjs";
@@ -12,11 +13,15 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
 });
 try {
-  for (const scheme of ["light", "dark"]) {
-    for (const [w, h] of [
-      [1440, 900],
-      [390, 844],
-    ]) {
+  const sizes = process.env.SHOOT_SIZES
+    ? process.env.SHOOT_SIZES.split(",").map((s) => s.split("x").map(Number))
+    : [
+        [1440, 900],
+        [390, 844],
+      ];
+  const schemes = process.env.SHOOT_SCHEMES?.split(",") ?? ["light", "dark"];
+  for (const scheme of schemes) {
+    for (const [w, h] of sizes) {
       for (const p of paths) {
         const page = await browser.newPage({
           viewport: { width: w, height: h },

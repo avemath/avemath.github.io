@@ -149,6 +149,11 @@ const faqLd = {
           ))
         }
       </ol>
+      {/* TODO(ave): check wording (Dec 4: how I build). */}
+      <p class="svc-process__note">
+        I build with AI coding tools, which keeps costs down and turnaround fast. Every site is still reviewed by me, tested for speed and
+        accessibility, and handed over so you can edit it yourself.
+      </p>
     </div>
   </section>
 
@@ -264,13 +269,13 @@ const faqLd = {
     grid-template-columns: 1fr;
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 640px) {
     .offers {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 640px) {
     .offers > .offer:nth-child(odd):last-child {
       grid-column: 1 / -1;
     }
@@ -330,7 +335,8 @@ const faqLd = {
     counter-reset: step;
   }
 
-  @media (min-width: 900px) {
+  /* Five across only where each step keeps about 200px; below that they stack. */
+  @media (min-width: 1200px) {
     .steps {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
@@ -386,6 +392,12 @@ const faqLd = {
     padding-block: clamp(3rem, 5vw, 4.5rem);
   }
 
+  .svc-process__note {
+    max-width: 40em;
+    margin-top: 2.5rem;
+    color: var(--text-soft);
+  }
+
   .included {
     display: grid;
     gap: 1.25rem 1.5rem;
@@ -394,7 +406,7 @@ const faqLd = {
   }
 
   /* Two across; an odd last item runs the full width instead of sitting alone. */
-  @media (min-width: 560px) {
+  @media (min-width: 640px) {
     .included {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -457,7 +469,7 @@ const faqLd = {
     grid-template-columns: 1fr;
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 640px) {
     .prints {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

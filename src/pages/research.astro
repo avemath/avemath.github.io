@@ -360,6 +360,37 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
     margin-top: clamp(12rem, 40vh, 28rem);
   }
 
+  /* Stacked (below 1024px) the panels are long already, so the water between them is a short
+     glimpse, not a screen of empty dark that reads as a page still loading. The water still darkens
+     and each panel's depth tag still counts down. */
+  @media (max-width: 1023px) {
+    .rpanel + .rpanel {
+      margin-top: clamp(4rem, 14vh, 9rem);
+    }
+
+    .rs__content {
+      padding-bottom: clamp(4rem, 18vh, 10rem);
+    }
+  }
+
+  /* Below 900px one border per panel: the panel's own hairline, no inner rule, and the figure loses
+     its double frame. That gives the figure back about 40px of width. */
+  @media (max-width: 899px) {
+    .rpanel::before {
+      display: none;
+    }
+
+    .rpanel .plate {
+      padding: 0.5rem 0 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .rpanel .plate::before {
+      display: none;
+    }
+  }
+
   /* Empty until the script reads the depth; it keeps its place meanwhile, so nothing shifts. */
   .rpanel__tag:empty {
     visibility: hidden;
@@ -478,6 +509,27 @@ const at = (id: string) => nodes.find((n) => n.id === id)!;
   .rp__fig,
   .rp__text {
     min-width: 0;
+  }
+
+  /* Stacked, each panel opens with its heading and first paragraph, then the figure, then the rest of
+     the text, so nobody lands in the middle of a tool without knowing what it is. */
+  @media (max-width: 1023px) {
+    .rp {
+      gap: 0;
+    }
+
+    .rp__text {
+      display: contents;
+    }
+
+    .rp__text > :is(h1, h2),
+    .rp__text > :is(h1, h2) + .zone-r__text {
+      order: -1;
+    }
+
+    .rp__fig {
+      margin-block: 1.5rem 0.5rem;
+    }
   }
 
   /* The "Try" hint inside a caption: its own line, no rule above it. */

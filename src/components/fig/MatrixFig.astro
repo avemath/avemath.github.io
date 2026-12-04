@@ -37,7 +37,8 @@
     align-items: center;
   }
 
-  @media (min-width: 560px) {
+  /* Side by side from 760px, where the side panel keeps 280px or more; stacked below. */
+  @media (min-width: 760px) {
     .mf__plot {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }

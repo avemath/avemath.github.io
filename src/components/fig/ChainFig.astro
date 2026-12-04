@@ -121,7 +121,8 @@ const first = stages.findIndex((s) => s.key === 'pll');
     margin-top: 1.25rem;
   }
 
-  @media (min-width: 560px) {
+  /* Side by side from 760px, where the scope keeps 280px or more; stacked below. */
+  @media (min-width: 760px) {
     .cf__detail {
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       align-items: start;

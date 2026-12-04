@@ -3,6 +3,8 @@
 //   - every page, widths 320 to 2560 every 40px, at heights 640 and 900 (light);
 //   - the components that change layout, each checked on its own, widths 320 to 1920 every 8px
 //     (light and dark);
+//   - half-screen windows (a browser snapped to half a scaled laptop screen): 600, 640, 700, 768, 820
+//     and 900 wide at 720 tall, light and dark;
 //   - short and landscape screens: 568x320, 667x375, 844x390, 1024x600 and 1280x600;
 //   - browser zoom 100, 125, 150 and 200% at 1280x720 and 1920x1080 (zoom is a smaller CSS viewport
 //     at a higher pixel density);
@@ -11,13 +13,14 @@
 // browsers at once (default 5). Failures are grouped by page or component and problem, with the
 // width ranges where each one breaks.
 // Run after a build: `npm run test:sweep` (in the background, with a 60-minute cap). It takes about
-// the time printed at the end. SWEEP_ONLY=pages,components,short,zoom,font limits the parts.
+// the time printed at the end. SWEEP_ONLY=pages,components,mid,short,zoom,font limits the parts.
 import { readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { serveDist, localOnly } from '../scripts/lib/serve-dist.mjs';
 import { fitInPage, coverInPage, labelsInPage } from '../scripts/lib/page-checks.mjs';
+import { MIDWIDTH } from '../scripts/lib/viewports.mjs';
 
 type Job = { part: string; path: string; root?: string; name: string; widths: number[]; height: number; dpr: number; theme: 'light' | 'dark'; minFont?: number };
 type Fail = { group: string; problem: string; where: string; width: number };
@@ -58,6 +61,8 @@ const jobs: Job[] = [];
 if (want('pages')) for (const path of pages) for (const height of [640, 900]) jobs.push({ part: 'pages', path, name: path, widths: range(320, 2560, 40), height, dpr: 1, theme: 'light' });
 if (want('components'))
   for (const [path, root, name] of COMPONENTS) for (const theme of ['light', 'dark'] as const) jobs.push({ part: 'components', path, root, name, widths: range(320, 1920, 8), height: 900, dpr: 1, theme });
+if (want('mid'))
+  for (const path of pages) for (const theme of ['light', 'dark'] as const) jobs.push({ part: 'half-screen 720 tall', path, name: path, widths: MIDWIDTH.map((v: { width: number }) => v.width), height: 720, dpr: 1, theme });
 if (want('short'))
   for (const path of pages) for (const [w, h] of [[568, 320], [667, 375], [844, 390], [1024, 600], [1280, 600]]) jobs.push({ part: 'short', path, name: path, widths: [w], height: h, dpr: 1, theme: 'light' });
 if (want('zoom'))

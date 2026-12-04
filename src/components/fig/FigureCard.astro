@@ -296,6 +296,53 @@ const views = [
   .fc__actions:empty {
     display: none;
   }
+
+  /* Stacked, the card opens with its eyebrow, title and view links, then the figure, then the body
+     and actions, so a live demo never comes before the name of the project it shows. */
+  @container fc (max-width: 882px) {
+    .fc__text {
+      display: contents;
+    }
+
+    .fc__eyebrow,
+    .fc__title,
+    .fc__offers,
+    .fc__body,
+    .fc__actions {
+      padding-inline: clamp(1.25rem, 3vw, 2.25rem);
+    }
+
+    /* The wide card names a grid area for its links; out here, among the card's own rows, it would
+       open a second column. */
+    .fc .fc__eyebrow,
+    .fc .fc__title,
+    .fc .fc__offers {
+      order: -1;
+      grid-area: auto;
+    }
+
+    .fc__eyebrow {
+      padding-top: clamp(1.25rem, 3vw, 2.25rem);
+    }
+
+    .fc__offers {
+      padding-bottom: 1.25rem;
+    }
+
+    .fc__fig {
+      border-top: 1px solid var(--line);
+    }
+
+    .fc__body {
+      margin-top: 0;
+      padding-top: 1.25rem;
+    }
+
+    .fc__body:last-child,
+    .fc__actions {
+      padding-bottom: clamp(1.25rem, 3vw, 2.25rem);
+    }
+  }
 </style>
 
 <script>

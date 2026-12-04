@@ -387,9 +387,16 @@ const when = (p: (typeof order)[number]) => projectWhen(p.data.period.start, p.d
     }
   }
 
-  /* Three cards (with EE 4745) sit three across from 860px, so none is left alone on a row, and each is
-     then too narrow to sit its drawing beside the words: the drawing goes on top at every width. */
-  @media (min-width: 860px) {
+  /* Three cards (with EE 4745) sit three across from 960px (where each keeps 280px or more), so none is
+     left alone on a row, and each is then too narrow to sit its drawing beside the words: the drawing
+     goes on top at every width. Below 960px they stack. */
+  @media (min-width: 860px) and (max-width: 959.98px) {
+    .cw:has(> :nth-child(3)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
     .cw:has(> :nth-child(3)) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

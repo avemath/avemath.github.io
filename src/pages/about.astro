@@ -29,8 +29,8 @@ import ida from '@/assets/about/polaroid-ida.jpg';
   preloadFonts={['hand', 'mono']}
   description="About Avery Matherne: graduate researcher at LSU, web designer, nonprofit co-founder, and someone who would rather be outside."
 >
-  <section class="ab-hero ab-band" data-perch="intro" data-perch-edge="bottom" data-perch-x="0.47 0.9" data-perch-start>
-    <PixelScene />
+  {/* Below 960px the scene gets its own band between the text and the card, so the card never covers it; the bit girl stands on its grass. */}
+  <section class="ab-hero ab-band">
     <div class="ab-hero__shade" aria-hidden="true"></div>
     <div class="wrap ab-hero__grid">
       <div class="ab-hero__text">
@@ -43,7 +43,11 @@ import ida from '@/assets/about/polaroid-ida.jpg';
           <a class="btn btn--primary" href="#datasheet">Read my datasheet</a>
           <a class="btn" href={site.resumePdf} download><Icon name="download" /> Résumé (PDF)</a>
         </div>
-        <p class="ab-hero__cap">the scene behind this is the levee at dusk, drawn on a 48 by 16 LED grid</p>
+        {/* TODO(ave): check wording (Dec 4: "below" on narrow screens, where the scene has its own band under the text). */}
+        <p class="ab-hero__cap"><span class="ab-hero__cap-wide">the scene behind this</span><span class="ab-hero__cap-narrow">the scene below</span> is the levee at dusk, drawn on a 48 by 16 LED grid</p>
+      </div>
+      <div class="ab-hero__scene" data-perch="intro" data-perch-edge="bottom" data-perch-x="0.47 0.9" data-perch-start>
+        <PixelScene />
       </div>
       <FeatureCard />
     </div>
@@ -224,14 +228,16 @@ import ida from '@/assets/about/polaroid-ida.jpg';
     overflow: hidden;
   }
 
+  /* The shade and the scene sit under the text and the card (negative layers inside the isolated hero). */
   .ab-hero__shade {
     position: absolute;
     inset: 0;
+    z-index: -1;
     background: linear-gradient(90deg, color-mix(in srgb, var(--sheet) 94%, transparent) 0%, color-mix(in srgb, var(--sheet) 82%, transparent) 40%, transparent 70%);
   }
 
+  /* Not positioned, so on wide screens the scene's box is the whole hero. */
   .ab-hero__grid {
-    position: relative;
     display: grid;
     gap: 2.5rem;
     padding-block: 3.5rem 4rem;
@@ -246,10 +252,46 @@ import ida from '@/assets/about/polaroid-ida.jpg';
     }
   }
 
-  /* Stacked, the text sits over the whole scene, so the shade runs top to bottom instead. */
+  /* Wide: the scene fills the hero behind the text and the card. */
+  .ab-hero__scene {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .ab-hero__cap-narrow {
+    display: none;
+  }
+
+  /* Stacked: text, then the scene as its own full-bleed band, then the card under it. Nothing sits
+     on the scene, so the shade goes. */
   @media (max-width: 959px) {
+    .ab-hero {
+      min-height: 0;
+    }
+
     .ab-hero__shade {
-      background: linear-gradient(180deg, color-mix(in srgb, var(--sheet) 94%, transparent) 0%, color-mix(in srgb, var(--sheet) 86%, transparent) 55%, color-mix(in srgb, var(--sheet) 35%, transparent) 100%);
+      display: none;
+    }
+
+    .ab-hero__scene {
+      position: relative;
+      z-index: auto;
+      height: max(100vw / 3, 14rem);
+      margin-inline: calc(-1 * var(--gutter));
+      overflow: hidden;
+    }
+
+    .ab-hero__scene :global(.px) {
+      height: 100%;
+    }
+
+    .ab-hero__cap-wide {
+      display: none;
+    }
+
+    .ab-hero__cap-narrow {
+      display: inline;
     }
   }
 

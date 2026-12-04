@@ -1,7 +1,7 @@
-// Nothing covers a photo or a line of text. On every built page at 390, 768, 1280 and 1440 wide (and
-// on About once for every datasheet pin), it scrolls the page a screen at a time and samples points
-// across each photo (img, video, or a canvas marked data-photo) and each line of text. At every
-// point it asks the browser what is painted there, top first; anything painted above the photo or
+// Nothing covers a photo or a line of text. On every built page at 390, 768, 1280 and 1440 wide, the
+// laptop sizes and the half-screen widths 600 to 900 (and on About once for every datasheet pin), it
+// scrolls the page a screen at a time and samples points across each photo (img, video, or a canvas
+// marked data-photo) and each line of text. At every point it asks the browser what is painted there, top first; anything painted above the photo or
 // the text that has a visible background or border (or is itself an image) is a cover, and fails.
 //   - A decoration may sit over text only when it carries data-overlap="ok". Nothing may sit over a
 //     photo's image area, data-overlap or not.
@@ -19,17 +19,20 @@ import { join } from 'node:path';
 import { chromium, type Page } from 'playwright';
 import { serveDist, localOnly } from '../scripts/lib/serve-dist.mjs';
 import { coverInPage } from '../scripts/lib/page-checks.mjs';
-import { LAPTOP } from '../scripts/lib/viewports.mjs';
+import { LAPTOP, MIDWIDTH } from '../scripts/lib/viewports.mjs';
 
 type Hit = { kind: 'photo' | 'text'; what: string; by: string; x: number; y: number };
 
-// [width, height, pixel density]: the four standard sizes, then the laptop sizes display scaling gives.
+// [width, height, pixel density]: the four standard sizes, then the laptop sizes display scaling gives,
+// then the half-screen widths (600 to 900 at 720 tall).
 const WIDTHS: [number, number, number][] = [
   [390, 844, 1],
   [768, 1024, 1],
   [1280, 800, 1],
   [1440, 900, 1],
   ...LAPTOP.map((v: { width: number; height: number; dpr: number }) => [v.width, v.height, v.dpr] as [number, number, number]),
+  // Half-screen windows on a scaled laptop.
+  ...MIDWIDTH.map((v: { width: number; height: number; dpr: number }) => [v.width, v.height, v.dpr] as [number, number, number]),
 ]
 
 // Every page in the build, plus the 404 page.
