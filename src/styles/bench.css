@@ -247,6 +247,31 @@
   fill: var(--rose);
 }
 
+/* EE 7615: the sink flashes when two packets reach it at once (src/scripts/workbench.ts). */
+.bench .sink {
+  transition: fill 0.15s;
+}
+
+.bench .sink.is-hit {
+  fill: var(--rose);
+}
+
+/* Ave's Planner: the outline of the block the now line fills in. */
+.bench .slot {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  opacity: 0.45;
+}
+
+/* EE 7798: the ring around the message's target, shown only while the message moves. */
+.bench .sw-target {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 1.5;
+}
+
 .bench .contour {
   fill: none;
   stroke: var(--bench-grid2);

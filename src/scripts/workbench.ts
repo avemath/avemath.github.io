@@ -6,7 +6,8 @@
 //   - Other parts of the page (the thread map) select through a "bench:select" event.
 //   - One requestAnimationFrame loop for all of the bench's motion, running only while the bench is
 //     on screen, the tab is visible and motion is welcome. With reduced motion the bench stays the
-//     still drawing it was built as: the LED panel at its frame, every box ticked.
+//     still drawing it was built as: the LED panel at its frame, every box ticked. (Dec 4: the planner's
+//     now line, the JANUS arcs and the small-world message move in the same loop.)
 import { prefersReducedMotion } from './preferences';
 import { createSpectrum, createDemoTrack, N, FS, FRAME_MS, W, H } from '../lib/led-firmware';
 
@@ -45,8 +46,8 @@ export function mountWorkbench() {
     if (slot && art && !slot.childElementCount) {
       const copy = art.cloneNode(true) as SVGGElement;
       copy.querySelectorAll('[data-perch]').forEach((e) => e.removeAttribute('data-perch'));
-      copy.querySelectorAll('[data-led],[data-chips],[data-arcs],[data-tank],[data-pool],[data-ticks],[data-rays],[data-pk]').forEach((e) => {
-        for (const a of ['data-led', 'data-chips', 'data-arcs', 'data-tank', 'data-pool', 'data-ticks', 'data-rays', 'data-pk']) e.removeAttribute(a);
+      copy.querySelectorAll('[data-led],[data-chips],[data-arcs],[data-tank],[data-pool],[data-ticks],[data-rays],[data-pk],[data-now],[data-fill],[data-wave],[data-sink],[data-sw]').forEach((e) => {
+        for (const a of ['data-led', 'data-chips', 'data-arcs', 'data-tank', 'data-pool', 'data-ticks', 'data-rays', 'data-pk', 'data-now', 'data-fill', 'data-wave', 'data-sink', 'data-sw']) e.removeAttribute(a);
       });
       slot.append(...copy.childNodes);
     }
@@ -100,6 +101,25 @@ export function mountWorkbench() {
   const ticks = [...svg.querySelectorAll<SVGPathElement>('[data-ticks] path')];
   const rays = [...svg.querySelectorAll<SVGPathElement>('[data-rays] path')];
   const pk = svg.querySelector<SVGCircleElement>('[data-pk]');
+  // Ave's Planner: the now line slides slowly down the week, and Tuesday's block fills in as it passes.
+  const nowLine = svg.querySelector<SVGLineElement>('[data-now]');
+  const fill = svg.querySelector<SVGRectElement>('[data-fill]');
+  // EE 7615: each node's arcs travel to the sink at one slow speed. Two arrive together and the sink
+  // flashes (the collision); the farthest node's arrives late, on its own.
+  const waves = [...svg.querySelectorAll<SVGGElement>('[data-wave]')];
+  const sink = svg.querySelector<SVGRectElement>('[data-sink]');
+  const WAVE_PERIOD = 7;
+  const WAVE_SPEED = 30; // drawing units per second
+  // Start times: the middle node first, the nearest node so it lands with it, the farthest soon after the first.
+  const waveStart = [1.67, 0, 0.4];
+  const meet = 0 + (Number(waves[1]?.dataset.wave) || 0) / WAVE_SPEED;
+  // EE 7798: a message hops around the ring, takes the dashed shortcut across and lands beside its target.
+  const sw = svg.querySelector<SVGGElement>('[data-sw]');
+  const swPts: number[][] = sw ? JSON.parse(sw.dataset.sw || '[]') : [];
+  const [swTarget, swDot] = sw ? [...sw.querySelectorAll<SVGCircleElement>('circle')] : [];
+  // Each leg: from node, to node, seconds moving, seconds resting after.
+  const swLegs: [number, number, number, number][] = [[10, 11, 0.55, 0.35], [11, 0, 0.55, 0.35], [0, 1, 0.55, 0.45], [1, 7, 1.3, 0.35], [7, 6, 0.55, 1.6]];
+  const SW_PERIOD = swLegs.reduce((t, l) => t + l[2] + l[3], 0) + 0.4;
   const pts: number[][] = pk ? JSON.parse(pk.dataset.pts!) : [];
 
   // The LED panel runs the firmware model on its demo track, as the site's LED demo does.
@@ -193,6 +213,42 @@ export function mountWorkbench() {
       pk.setAttribute('cx', x.toFixed(1));
       pk.setAttribute('cy', y.toFixed(1));
     }
+    if (nowLine) {
+      // One pass down the week every 12 s, fading in at the top and out at the bottom.
+      const k = (s / 12) % 1;
+      const y = 766 + k * 84;
+      nowLine.setAttribute('y1', y.toFixed(1));
+      nowLine.setAttribute('y2', y.toFixed(1));
+      nowLine.style.opacity = Math.min(1, k / 0.05, (1 - k) / 0.08).toFixed(2);
+      fill?.setAttribute('height', Math.max(0, Math.min(36, y - 770)).toFixed(1));
+    }
+    if (waves.length) {
+      const t = s % WAVE_PERIOD;
+      waves.forEach((g, i) => {
+        const dist = Number(g.dataset.wave) || 0;
+        const d = WAVE_SPEED * (t - (waveStart[i] ?? 0));
+        const on = d >= 0 && d <= dist + 4;
+        g.setAttribute('transform', on ? `translate(${(-d).toFixed(1)} 0)` : '');
+        g.style.opacity = on ? (1 - 0.45 * (d / dist)).toFixed(2) : '0';
+      });
+      sink?.classList.toggle('is-hit', Math.abs(t - meet) < 0.4);
+    }
+    if (swDot && swTarget && swPts.length) {
+      let t = (s % SW_PERIOD) - 0.2;
+      let at = swPts[swLegs[0][0]];
+      for (const [a, b, move, rest] of swLegs) {
+        if (t < 0) break;
+        const u = Math.min(1, t / move);
+        const e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+        at = [swPts[a][0] + (swPts[b][0] - swPts[a][0]) * e, swPts[a][1] + (swPts[b][1] - swPts[a][1]) * e];
+        t -= move + rest;
+      }
+      const k = (s % SW_PERIOD) / SW_PERIOD;
+      swDot.setAttribute('cx', at[0].toFixed(1));
+      swDot.setAttribute('cy', at[1].toFixed(1));
+      swDot.style.opacity = Math.min(1, k / 0.04, (1 - k) / 0.04).toFixed(2);
+      swTarget.style.opacity = '1';
+    }
     raf = requestAnimationFrame(frame);
   };
   const still = () => {
@@ -202,6 +258,14 @@ export function mountWorkbench() {
     rays.forEach((p) => (p.style.strokeDasharray = '', p.style.strokeDashoffset = ''));
     tank.forEach((c, i) => (c.setAttribute('r', String(20 + i * 18)), (c.style.opacity = String(0.6 - i * 0.18))));
     pool.forEach((c, i) => (c.setAttribute('r', String(10 + i * 10)), (c.style.opacity = String(0.6 - i * 0.25))));
+    nowLine?.setAttribute('y1', '796');
+    nowLine?.setAttribute('y2', '796');
+    if (nowLine) nowLine.style.opacity = '';
+    fill?.setAttribute('height', '36');
+    waves.forEach((g) => (g.setAttribute('transform', ''), (g.style.opacity = '')));
+    sink?.classList.remove('is-hit');
+    if (swDot) swDot.style.opacity = '0';
+    if (swTarget) swTarget.style.opacity = '0';
   };
   // The motion waits until the page has loaded and the browser is idle, so it never competes with
   // first paint.
