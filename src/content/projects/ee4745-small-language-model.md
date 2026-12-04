@@ -1,5 +1,8 @@
 ---
-title: "A small language model that writes stories"
+# TODO(ave): check wording (Dec 3: short title plus a subtitle, like EE 7615 and EE 7798; was "A small language model that writes stories").
+title: Small language model
+# TODO(ave): check wording (Dec 3).
+subtitle: A small model trained to write short stories.
 short: Small language model
 type: engineering
 featured: false
