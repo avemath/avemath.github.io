@@ -10,6 +10,8 @@
 //   data-perch-start          where she starts
 //   data-perch-inside         she may stand over the element's own picture (the seafloor scene)
 //   data-girl-ignore          a background picture she may stand in front of
+//   data-perch-outline        she gets a thin dark outline while she stands here (a busy picture
+//                             in her own colors, like the levee scene's grass)
 //
 // She turns to face the cursor. Left alone for about 3 s with the cursor on the page, she waves.
 // The first time the cursor comes close on a perch she may run once to another perch on the same
@@ -24,7 +26,7 @@ import { prefersReducedMotion } from './preferences';
 type Part = 'head' | 'hair' | 'torso' | 'skirt' | 'armL' | 'armR' | 'legL' | 'legR';
 type Sample = { part: Part; t: number; o: number; a: number; g: string; f: number };
 type Pose = { armL: number; armR: number; foreL: number; foreR: number; legL: number; legR: number; kneeL: number; kneeR: number; bob: number; lean: number };
-type Perch = { el: HTMLElement; x: number; bottom: boolean; ledge: string; min: number; start: boolean; inside: boolean };
+type Perch = { el: HTMLElement; x: number; bottom: boolean; ledge: string; min: number; start: boolean; inside: boolean; outline: boolean };
 type State = 'idle' | 'wave' | 'peek' | 'run' | 'warp' | 'fade';
 
 /** Her body in figure units around her feet (multiply by the scale): the box every perch must keep clear of text. */
@@ -112,6 +114,7 @@ export function readPerches(): Perch[] {
         min: Number(el.dataset.perchMin || 0),
         start: el.hasAttribute('data-perch-start'),
         inside: el.hasAttribute('data-perch-inside'),
+        outline: el.hasAttribute('data-perch-outline'),
       })),
   );
 }
@@ -199,9 +202,11 @@ export function mountBitGirl(cv: HTMLCanvasElement) {
   let dpr = 1;
   let S = 0.78;
   let ink = '#1e8a5a';
+  let edge = '#0f1f18';
   let glow = false;
   const readInk = () => {
     ink = token('--bit');
+    edge = token('--bit-outline') || edge;
     glow = token('--bit-glow') === '1';
   };
 
@@ -462,11 +467,36 @@ export function mountBitGirl(cv: HTMLCanvasElement) {
       const P = pose(now);
       const still = reduce();
       const shown = alpha * fit(P, now);
+      // On a perch marked data-perch-outline (a picture in colors close to hers), each glyph and
+      // each ring dot gets a thin dark edge first, so she reads against it.
+      const outline = perches[cur]?.outline ?? false;
+      if (outline) {
+        ctx.strokeStyle = edge;
+        ctx.lineWidth = Math.max(2, 2.6 * S);
+        ctx.lineJoin = 'round';
+      }
       // The projector ring under her feet.
-      ctx.globalAlpha = 0.5 * shown;
       for (let i = 0; i < 22; i++) {
         const a = (i / 22) * Math.PI * 2 + (still ? 0 : now / 900);
-        ctx.fillRect(x - sx + Math.cos(a) * 22 * S - 1, y - sy + 3 + Math.sin(a) * 5 * S - 1, 2, 2);
+        const rx = x - sx + Math.cos(a) * 22 * S - 1;
+        const ry = y - sy + 3 + Math.sin(a) * 5 * S - 1;
+        if (outline) {
+          ctx.globalAlpha = 0.8 * shown;
+          ctx.fillStyle = edge;
+          ctx.fillRect(rx - 1, ry - 1, 4, 4);
+          ctx.fillStyle = ink;
+        }
+        ctx.globalAlpha = (outline ? 0.9 : 0.5) * shown;
+        ctx.fillRect(rx, ry, 2, 2);
+      }
+      // Every edge first, then every glyph over them: only the edge around her whole figure shows,
+      // not one around each glyph.
+      if (outline) {
+        ctx.globalAlpha = shown * 0.85;
+        for (const s of samples) {
+          const p = world(s, P, now, x, y, face);
+          ctx.strokeText(s.g, p[0] - sx, p[1] - sy);
+        }
       }
       for (const s of samples) {
         const p = world(s, P, now, x, y, face);

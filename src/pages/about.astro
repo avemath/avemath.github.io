@@ -43,10 +43,10 @@ import ida from '@/assets/about/polaroid-ida.jpg';
           <a class="btn btn--primary" href="#datasheet">Read my datasheet</a>
           <a class="btn" href={site.resumePdf} download><Icon name="download" /> Résumé (PDF)</a>
         </div>
-        {/* TODO(ave): check wording (Dec 4: "below" on narrow screens, where the scene has its own band under the text). */}
-        <p class="ab-hero__cap"><span class="ab-hero__cap-wide">the scene behind this</span><span class="ab-hero__cap-narrow">the scene below</span> is the levee at dusk, drawn on a 48 by 16 LED grid</p>
+        {/* TODO(ave): check wording (Dec 4: "below" on narrow screens, where the scene has its own band under the text; the grid is 96 by 32, as PixelScene draws it). */}
+        <p class="ab-hero__cap"><span class="ab-hero__cap-wide">the scene behind this</span><span class="ab-hero__cap-narrow">the scene below</span> is the levee at dusk, drawn on a 96 by 32 LED grid</p>
       </div>
-      <div class="ab-hero__scene" data-perch="intro" data-perch-edge="bottom" data-perch-x="0.47 0.9" data-perch-start>
+      <div class="ab-hero__scene" data-perch="intro" data-perch-edge="bottom" data-perch-x="0.47 0.9" data-perch-start data-perch-outline>
         <PixelScene />
       </div>
       <FeatureCard />

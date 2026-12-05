@@ -366,7 +366,12 @@ const ticks = [0, 100, 200, 300, 400, 500, 600, 700];
     outline-offset: 2px;
   }
 
+  /* As wide as its longest word ("Out of air", 10 characters of mono) from the start, so a state
+     change never makes it wider, wraps the control row onto a second line and moves the drawing
+     (the page then scrolls to keep its place: it did at 700px wide). */
   .tf__chip {
+    box-sizing: border-box;
+    min-width: calc(10ch + 1.4rem + 2px);
     margin-left: auto;
     padding: 0.3rem 0.7rem;
     border: 1px solid var(--accent);

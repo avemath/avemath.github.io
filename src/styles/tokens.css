@@ -84,6 +84,8 @@
   /* The bit girl. */
   --bit: #1e8a5a;
   --bit-glow: 0;
+  /* Her outline on a busy picture (data-perch-outline). */
+  --bit-outline: #0f1f18;
 
   /* Roles. */
   --bg: var(--paper);
@@ -207,6 +209,7 @@
   --leg: #6f8279;
   --bit: #5cf2a6;
   --bit-glow: 1;
+  --bit-outline: #04100a;
 
   --line-strong: #687c72;
   --focus: var(--green);
